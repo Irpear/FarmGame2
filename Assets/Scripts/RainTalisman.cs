@@ -92,7 +92,7 @@ public class RainTalisman : MonoBehaviour
         if (Level >= maxLevel)
         {
             costText.text = "MAX";
-            percentageInfoText.text = $"Rain chance = {DayManager.Instance.rainChancePercent}%";
+            percentageInfoText.text = $"Rain chance\n= {DayManager.Instance.rainChancePercent}%";
             ButtonUtils.SetInteractable(btn, false);
         }
         else
@@ -102,7 +102,7 @@ public class RainTalisman : MonoBehaviour
             float next = current + increasePercent;
 
             costText.text = $"{cost}";
-            percentageInfoText.text = $"+{increasePercent}% chance to rain ({current}% -> {next}%)";
+            percentageInfoText.text = $"+{increasePercent}% chance to rain\n({current}% → {next}%)";
         }
 
         // sprite update

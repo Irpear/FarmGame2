@@ -13,6 +13,11 @@ public class FoodProcessor : MonoBehaviour
     public Sprite processorBusy;
     public Sprite processorDone;
 
+    [Header("Chicken food 2 (mais)")]
+    public Sprite processorBusy2;
+    public Sprite processorDone2;
+
+
 
     public GameObject processorPanel;
     public GameObject closeButton;
@@ -110,8 +115,9 @@ public class FoodProcessor : MonoBehaviour
 
     private void UpdateUI()
     {
-        if (full) processorImage.sprite = processorBusy;
-        else if (done) processorImage.sprite = processorDone;
+        // wheat = chicken food 1, mais = chicken food 2
+        if (full) processorImage.sprite = wheat ? processorBusy : processorBusy2;
+        else if (done) processorImage.sprite = wheat ? processorDone : processorDone2;
         else processorImage.sprite = processorDefault;
     }
 }

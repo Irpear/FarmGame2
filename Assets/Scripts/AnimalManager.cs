@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,6 +22,28 @@ public class AnimalManager : MonoBehaviour
     void Awake()
     {
         UpdateUI();
+    }
+
+    void OnEnable()
+    {
+        StartCoroutine(DesyncChickens());
+    }
+
+    // De twee kippen elk op een ander punt in de animatie laten beginnen, anders bewegen ze precies gelijk
+    private IEnumerator DesyncChickens()
+    {
+        yield return null; // de animators zijn pas na 1 frame klaar
+
+        float start = Random.value;
+        StartAnimationAt(buyChicken1Button, start);
+        StartAnimationAt(buyChicken2Button, start + Random.Range(0.15f, 0.35f));
+    }
+
+    private void StartAnimationAt(Button chickenButton, float normalizedTime)
+    {
+        Animator animator = chickenButton.GetComponent<Animator>();
+        if (animator != null && animator.isActiveAndEnabled)
+            animator.Play("Chicken_Idle", 0, normalizedTime);
     }
 
 

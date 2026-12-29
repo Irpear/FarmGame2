@@ -14,6 +14,7 @@ public class Shopkeeper : MonoBehaviour
     [Header("Timing (seconden)")]
     public float minInterval = 2f;
     public float maxInterval = 6f;
+    public bool waveOnAppear = false; // meteen zwaaien zodra hij in beeld komt
 
     private Image image;
     private SpriteRenderer spriteRenderer;
@@ -36,9 +37,13 @@ public class Shopkeeper : MonoBehaviour
 
     private IEnumerator WaveLoop()
     {
+        bool first = true;
+
         while (true)
         {
-            yield return new WaitForSeconds(Random.Range(minInterval, maxInterval));
+            // Bij waveOnAppear alleen even wachten tot hij goed in beeld is
+            yield return new WaitForSeconds(first && waveOnAppear ? 0.5f : Random.Range(minInterval, maxInterval));
+            first = false;
 
             foreach (var frame in waveFrames)
             {

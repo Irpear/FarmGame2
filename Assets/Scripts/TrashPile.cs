@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -36,8 +37,8 @@ public class TrashPile : MonoBehaviour
     public SeedReward[] rewardSeeds;
 
     [Header("UI")]
-    public Text costText;
-    public string costTextFormat = "Spend {0} coins to clean up"; // {0} = kosten
+    public TMP_Text costText;              // het getal op het prijskaartje
+    public string costTextFormat = "{0}";  // {0} = kosten
     public string notificationText = "You cleaned up the trash and found something useful!";
 
     [Header("Cleanup animation")]
@@ -94,11 +95,15 @@ public class TrashPile : MonoBehaviour
 
     private IEnumerator CleanUpRoutine()
     {
-        if (costText != null) costText.gameObject.SetActive(false);
+        // Prijskaartje en tekst weg tijdens het opruimen
+        foreach (Transform child in transform)
+            child.gameObject.SetActive(false);
 
         // Geluid op de camera afspelen, dan loopt het door als de stapel straks uitgaat
-        if (cleanupSound != null && Camera.main != null)
-            AudioSource.PlayClipAtPoint(cleanupSound, Camera.main.transform.position, soundVolume);
+        // (de camera in de schuur heeft geen MainCamera-tag, dus zoeken op AudioListener)
+        var listener = FindAnyObjectByType<AudioListener>();
+        if (cleanupSound != null && listener != null)
+            AudioSource.PlayClipAtPoint(cleanupSound, listener.transform.position, soundVolume);
 
         // Animatie
         if (image != null && cleanupFrames != null)

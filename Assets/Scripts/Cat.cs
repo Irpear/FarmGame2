@@ -28,6 +28,7 @@ public class Cat : MonoBehaviour
     public AudioSource audioSource;
     public AudioClip angryCat;
     public AudioClip happyCat;
+    public RandomSound petSounds; // bij elke gelukte aai een willekeurig geluid hieruit
 
     private int catStreak
     {
@@ -42,7 +43,7 @@ public class Cat : MonoBehaviour
 
     void Start()
     {
-        targetWakeUps = baseWakeUps + catStreak;
+        targetWakeUps = GetWakeUps();
         currentWakeUp = 0;
 
         catImage.sprite = sleepingSprite;
@@ -50,6 +51,12 @@ public class Cat : MonoBehaviour
 
         gameActive = true;
         StartCoroutine(GameLoop());
+    }
+
+    // Aantal keer aaien inclusief de reeks, wordt ook op de opdrachtkaart getoond
+    public int GetWakeUps()
+    {
+        return baseWakeUps + catStreak;
     }
 
     private IEnumerator GameLoop()
@@ -113,6 +120,10 @@ public class Cat : MonoBehaviour
             // Correct - kat terug in slaap
             isAwake = false;
             catImage.sprite = sleepingSprite;
+
+            // Bij de laatste aai speelt meteen het winstgeluid (happyCat), dus dan geen aai-geluid erdoorheen
+            bool lastPet = currentWakeUp + 1 >= targetWakeUps;
+            if (!lastPet) petSounds.Play(audioSource);
         }
         else
         {

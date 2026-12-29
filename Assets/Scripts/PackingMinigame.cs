@@ -46,12 +46,16 @@ public class PackingMinigame : MonoBehaviour
 
     void Start()
     {
-        int streak = PlayerPrefs.GetInt("PackingStreak", 0);
-
-        orderSize = 5 + (streak * 1);
+        orderSize = GetOrderSize();
 
         SetupButtons();
         StartCoroutine(ShowOrder());
+    }
+
+    // Aantal items inclusief de reeks, wordt ook op de opdrachtkaart getoond
+    public int GetOrderSize()
+    {
+        return 5 + PlayerPrefs.GetInt("PackingStreak", 0);
     }
 
     private void SetupButtons()

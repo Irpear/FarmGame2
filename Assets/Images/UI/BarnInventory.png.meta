@@ -116,12 +116,12 @@ TextureImporter:
       name: BarnInventory_0
       rect:
         serializedVersion: 2
-        x: 870
-        y: 282
-        width: 437
-        height: 281
+        x: 73
+        y: 138
+        width: 958
+        height: 766
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 2c5095415ee23714a911e1dcadc904c8
     internalID: 0
     vertices: []
     indices: 

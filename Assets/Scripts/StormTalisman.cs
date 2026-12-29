@@ -74,7 +74,7 @@ public class StormTalisman : MonoBehaviour
         if (Purchased)
         {
             costText.text = "MAX";
-            percentageInfoText.text = $"Base storm chance = 1%";
+            percentageInfoText.text = $"Base storm chance\n= 1%";
             ButtonUtils.SetInteractable(btn, false);
 
             if (purchasedSprite != null)
@@ -86,7 +86,7 @@ public class StormTalisman : MonoBehaviour
             float next = current + increasePercent;
 
             costText.text = $"{cost}";
-            percentageInfoText.text = $"Halve storm chance ({current}% → {next}%)";
+            percentageInfoText.text = $"Halve storm chance\n({current}% → {next}%)";
 
             if (defaultSprite != null)
                 img.sprite = defaultSprite;

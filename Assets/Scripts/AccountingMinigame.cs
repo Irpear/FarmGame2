@@ -65,15 +65,8 @@ public class AccountingMinigame : MonoBehaviour
         GenerateNumbers();
         signButton.onClick.AddListener(CheckAnswer);
 
-        int streak = PlayerPrefs.GetInt("AccountingStreak", 0);
-        streak = Mathf.Clamp(streak, 0, maxStreak);
-
-        float adjustedTime = timeLimit - (streak * timePenaltyPerStreak);
-        timeRemaining = Mathf.Max(adjustedTime, minimumTimeLimit);
-
-        Debug.Log($"Accounting streak: {streak}, time limit: {timeRemaining}");
-
-        timeLimit = adjustedTime;
+        timeRemaining = GetStartTime();
+        Debug.Log($"Accounting time limit: {timeRemaining}");
 
         //canvas = GetComponentInParent<Canvas>();
         //canvasRect = canvas.GetComponent<RectTransform>();
@@ -102,6 +95,13 @@ public class AccountingMinigame : MonoBehaviour
             }
         }
         //HandleKeyboard();
+    }
+
+    // Starttijd inclusief de aftrek voor de reeks, wordt ook op de opdrachtkaart getoond
+    public float GetStartTime()
+    {
+        int streak = Mathf.Clamp(PlayerPrefs.GetInt("AccountingStreak", 0), 0, maxStreak);
+        return Mathf.Max(timeLimit - (streak * timePenaltyPerStreak), minimumTimeLimit);
     }
 
     private void SetupInputField()

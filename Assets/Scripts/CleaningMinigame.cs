@@ -66,15 +66,8 @@ public class CleaningMinigame : MonoBehaviour
 
         canvas = Dirt.canvas;
 
-        int streak = PlayerPrefs.GetInt("CleaningStreak", 0);
-        streak = Mathf.Clamp(streak, 0, maxStreak);
-
-        float adjustedTime = timeLimit - (streak * timePenaltyPerStreak);
-        timeRemaining = Mathf.Max(adjustedTime, minimumTimeLimit);
-
-        Debug.Log($"Cleaning streak: {streak}, time limit: {timeRemaining}");
-
-        timeLimit = adjustedTime;
+        timeRemaining = GetStartTime();
+        Debug.Log($"Cleaning time limit: {timeRemaining}");
     }
 
     void Update()
@@ -113,6 +106,13 @@ else
 }
 #endif
 
+    }
+
+    // Starttijd inclusief de aftrek voor de reeks, wordt ook op de opdrachtkaart getoond
+    public float GetStartTime()
+    {
+        int streak = Mathf.Clamp(PlayerPrefs.GetInt("CleaningStreak", 0), 0, maxStreak);
+        return Mathf.Max(timeLimit - (streak * timePenaltyPerStreak), minimumTimeLimit);
     }
 
     void EraseAt(Vector2 screenPos)

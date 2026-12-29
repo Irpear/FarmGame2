@@ -419,7 +419,7 @@ public class DayManager : MonoBehaviour
     private void UpdateUI()
     {
         if (dayButtonText != null)
-            dayButtonText.text = $"End Day {currentDay}";
+            dayButtonText.text = currentDay.ToString(); // "End day" staat al op de sprite
     }
 
     public void SaveComposterState(Composter comp)

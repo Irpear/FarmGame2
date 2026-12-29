@@ -75,7 +75,7 @@ public class ShinyTalisman : MonoBehaviour
         if (Purchased)
         {
             costText.text = "MAX";
-            percentageInfoText.text = $"Base shiny chance = 2%";
+            percentageInfoText.text = $"Base shiny chance\n= 2%";
             ButtonUtils.SetInteractable(btn, false);
 
             if (purchasedSprite != null)
@@ -87,7 +87,7 @@ public class ShinyTalisman : MonoBehaviour
             float next = current + increasePercent;
 
             costText.text = $"{cost}";
-            percentageInfoText.text = $"Double shiny chance ({current}% → {next}%)";
+            percentageInfoText.text = $"Double shiny chance\n({current}% → {next}%)";
 
             if (defaultSprite != null)
                 img.sprite = defaultSprite;

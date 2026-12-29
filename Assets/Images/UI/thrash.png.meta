@@ -125,10 +125,10 @@ TextureImporter:
       name: thrash_0
       rect:
         serializedVersion: 2
-        x: 163
-        y: 137
-        width: 355
-        height: 374
+        x: 60
+        y: 275
+        width: 905
+        height: 624
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -139,28 +139,6 @@ TextureImporter:
       bones: []
       spriteID: e2b42f631380945d0800000000000000
       internalID: -3077919862862755026
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: thrash_1
-      rect:
-        serializedVersion: 2
-        x: 943
-        y: 66
-        width: 714
-        height: 575
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e3a0736e84b0f4580800000000000000
-      internalID: -8840835135777076674
       vertices: []
       indices: 
       edges: []
