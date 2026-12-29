@@ -18,7 +18,8 @@ public enum TrophyId
 // Trophies.AddHarvest();
 // Trophies.CheckFullField(DayManager.Instance.allPlots);
 // Trophies.CheckBuyEverything();
-// Trophies.RecordMinigameResult(Correct);
+// Trophies.RecordMinigameResult(won);
+// Trophies.CheckMinigameStreak();
 
 public static class Trophies
 {
@@ -107,7 +108,7 @@ public static class Trophies
     }
 
     // ---- 5. Minigames achter elkaar gewonnen (alle soorten samen) ----
-    // Aanroepen aan het eind van elke minigame, verliezen zet de teller terug op 0
+    // Aanroepen zodra de uitslag bekend is, verliezen zet de teller terug op 0
     public static int MinigameWinStreak => PlayerPrefs.GetInt(MinigameStreakKey, 0);
 
     public static void RecordMinigameResult(bool won)
@@ -115,8 +116,12 @@ public static class Trophies
         int streak = won ? MinigameWinStreak + 1 : 0;
         PlayerPrefs.SetInt(MinigameStreakKey, streak);
         PlayerPrefs.Save();
+    }
 
-        if (streak >= DayManager.Instance.trophyMinigameStreakGoal)
+    // Apart, zodat de melding pas komt als de speler terug is in de winkel
+    public static void CheckMinigameStreak()
+    {
+        if (MinigameWinStreak >= DayManager.Instance.trophyMinigameStreakGoal)
             Unlock(TrophyId.MinigameStreak);
     }
 

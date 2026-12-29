@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System;
 using System.IO;
+using Object = UnityEngine.Object;
 
 //SaveManager.SaveGame();
 //SaveManager.LoadGame();
@@ -18,6 +20,8 @@ using System.IO;
 public static class SaveManager
 {
     private static string SavePath => Application.persistentDataPath + "/save.json";
+    private static string BackupPath => Application.persistentDataPath + "/save_backup.json"; // de vorige save
+    private static string TempPath => Application.persistentDataPath + "/save_new.json";      // wordt nu geschreven
 
     // ================= SAVE =================
 
@@ -36,19 +40,44 @@ public static class SaveManager
         CoinManager.Instance.SaveTo(data);
         SeedManager.Instance.SaveTo(data);
 
-        File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
+        WriteSafely(JsonUtility.ToJson(data, true));
         PlayerPrefs.Save();
 
         Debug.Log("Saved game");
+    }
+
+    // Eerst helemaal in een nieuw bestand schrijven en dan pas omwisselen.
+    // Valt de telefoon halverwege uit, dan is er altijd nog een hele save over.
+    private static void WriteSafely(string json)
+    {
+        try
+        {
+            using (var stream = new FileStream(TempPath, FileMode.Create))
+            using (var writer = new StreamWriter(stream))
+            {
+                writer.Write(json);
+                writer.Flush();
+                stream.Flush(true); // echt op de opslag, niet alleen in het geheugen
+            }
+
+            if (File.Exists(SavePath))
+            {
+                if (File.Exists(BackupPath)) File.Delete(BackupPath);
+                File.Move(SavePath, BackupPath);
+            }
+            File.Move(TempPath, SavePath);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("Saving failed: " + e.Message); // bv. opslag vol, de vorige save blijft staan
+        }
     }
 
     // ================= LOAD =================
 
     public static void LoadGame()
     {
-        if (!File.Exists(SavePath)) return;
-
-        SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath));
+        SaveData data = Read(SavePath) ?? Read(BackupPath);
         if (data == null) return;
 
         DayManager.Instance.LoadFrom(data);
@@ -58,12 +87,30 @@ public static class SaveManager
         Debug.Log("Loaded game");
     }
 
+    // null als het bestand er niet is of beschadigd is
+    private static SaveData Read(string path)
+    {
+        if (!File.Exists(path)) return null;
+
+        try
+        {
+            return JsonUtility.FromJson<SaveData>(File.ReadAllText(path));
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"Could not read {path}: {e.Message}");
+            return null;
+        }
+    }
+
     // ================= DELETE =================
 
     public static void DeleteSave()
     {
-        if (File.Exists(SavePath))
-            File.Delete(SavePath);
+        foreach (string path in new[] { SavePath, BackupPath, TempPath })
+        {
+            if (File.Exists(path)) File.Delete(path);
+        }
     }
 
     // ================= RESET =================

@@ -1,7 +1,6 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class CleaningMinigame : MonoBehaviour
@@ -10,7 +9,9 @@ public class CleaningMinigame : MonoBehaviour
     public float cleanPercentToWin = 0.95f;
 
     private Texture2D dirtTexture;
-    private Color[] originalPixels;
+    private Color32[] dirtPixels;   // eigen kopie van het vuil, veel sneller dan steeds de texture uitlezen
+    private int cleanPixels;        // hoeveel pixels er al schoon zijn
+    private const byte CleanAlpha = 25; // zo doorzichtig (van de 255) telt als schoon
     private RectTransform rectTransform;
     private bool finished = false;
 
@@ -41,19 +42,23 @@ public class CleaningMinigame : MonoBehaviour
 
     private Vector2? lastErasePos = null;
 
-    private bool rewardGiven = false;
-
-
-
-
     void Start()
     {
         rectTransform = Dirt.GetComponent<RectTransform>();
 
         Sprite sprite = Dirt.sprite;
 
-        dirtTexture = Instantiate(sprite.texture);
-        dirtTexture.Apply();
+        Texture2D source = sprite.texture;
+        dirtPixels = source.GetPixels32();
+        foreach (Color32 p in dirtPixels)
+        {
+            if (p.a <= CleanAlpha) cleanPixels++;
+        }
+
+        dirtTexture = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false);
+        dirtTexture.wrapMode = source.wrapMode;
+        dirtTexture.filterMode = source.filterMode;
+        ShowDirt();
 
         Dirt.sprite = Sprite.Create(
             dirtTexture,
@@ -61,8 +66,6 @@ public class CleaningMinigame : MonoBehaviour
             new Vector2(0.5f, 0.5f),
             sprite.pixelsPerUnit
         );
-
-        originalPixels = dirtTexture.GetPixels();
 
         canvas = Dirt.canvas;
 
@@ -117,6 +120,8 @@ else
 
     void EraseAt(Vector2 screenPos)
     {
+        if (finished) return; // al schoon, anders telt één winst meerdere keren
+
         Vector2 localPoint;
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
             rectTransform, screenPos, canvas.worldCamera, out localPoint);
@@ -134,7 +139,6 @@ else
         int py = Mathf.RoundToInt(y * dirtTexture.height);
 
         EraseCircle(px, py);
-        dirtTexture.Apply();
 
         if (GetCleanPercent() >= cleanPercentToWin)
         {
@@ -148,6 +152,7 @@ else
         if (lastErasePos == null)
         {
             EraseAt(screenPos);
+            ShowDirt();
             lastErasePos = screenPos;
             return;
         }
@@ -161,6 +166,8 @@ else
             Vector2 p = Vector2.Lerp(prev, screenPos, i / (float)steps);
             EraseAt(p);
         }
+
+        ShowDirt();
 
         lastErasePos = screenPos;
     }
@@ -182,24 +189,25 @@ else
                     if (px >= 0 && px < dirtTexture.width &&
                         py >= 0 && py < dirtTexture.height)
                     {
-                        dirtTexture.SetPixel(px, py, Color.clear);
+                        int index = py * dirtTexture.width + px;
+                        if (dirtPixels[index].a > CleanAlpha) cleanPixels++;
+                        dirtPixels[index] = new Color32(0, 0, 0, 0);
                     }
                 }
             }
         }
     }
 
+    // Het bijgewerkte vuil op het scherm zetten, één keer per veeg is genoeg
+    void ShowDirt()
+    {
+        dirtTexture.SetPixels32(dirtPixels);
+        dirtTexture.Apply();
+    }
+
     float GetCleanPercent()
     {
-        Color[] pixels = dirtTexture.GetPixels();
-        int clear = 0;
-
-        foreach (var p in pixels)
-        {
-            if (p.a < 0.1f) clear++;
-        }
-
-        return (float)clear / pixels.Length;
+        return (float)cleanPixels / dirtPixels.Length;
     }
 
     private void TimeUp()
@@ -217,6 +225,7 @@ else
         audioSource.PlayOneShot(angryMan);
 
         PlayerPrefs.SetInt("CleaningStreak", 0);
+        MinigameController.Instance.GameFinished(false, "The floor is still dirty! The shopkeeper will do it himself");
 
         StartCoroutine(CloseMinigame());
     }
@@ -234,31 +243,14 @@ else
         PlayerPrefs.SetInt("CleaningStreak", streak);
         PlayerPrefs.Save();
 
-        if (rewardGiven) return;
-        else
-        {
-            audioSource.PlayOneShot(happyMan);
-            CoinManager.Instance.AddCoins(MinigameController.Instance.GetReward());
-            rewardGiven = true;
-            StartCoroutine(CloseMinigame());
-        }
+        audioSource.PlayOneShot(happyMan);
+        MinigameController.Instance.GameFinished(true);
+        StartCoroutine(CloseMinigame());
     }
 
     private IEnumerator CloseMinigame()
     {
         yield return new WaitForSeconds(2.5f);
-        DayManager.Instance.taskLeft = false;
-        string rewardMessage = MinigameController.Instance.GetRewardMessage();
-        SceneManager.LoadScene("ShopScene");
-
-        if (Correct == true)
-        {
-            NotificationManager.Instance.ShowNotification(rewardMessage, 3f);
-            FindAnyObjectByType<MinigameController>()?.TaskCompleted();
-        }
-        else { NotificationManager.Instance.ShowNotification("The floor is still dirty! The shopkeeper will do it himself", 3f); }
-
-        Trophies.RecordMinigameResult(Correct);
-
+        MinigameController.Instance.ReturnToShop();
     }
 }

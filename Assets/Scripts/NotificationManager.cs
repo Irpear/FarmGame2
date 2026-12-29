@@ -113,6 +113,16 @@ public class NotificationManager : MonoBehaviour
         canvasGroup.alpha = targetAlpha;
     }
 
+    // Ligt dit punt op het scherm onder de melding die nu in beeld staat?
+    public bool IsUnderNotification(Vector2 screenPoint)
+    {
+        if (!IsShowing()) return false;
+
+        Canvas canvas = notificationPanel.GetComponentInParent<Canvas>();
+        return RectTransformUtility.RectangleContainsScreenPoint(
+            (RectTransform)notificationPanel.transform, screenPoint, canvas.worldCamera);
+    }
+
     public bool IsShowing()
     {
         return notificationPanel.activeSelf;

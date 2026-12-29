@@ -72,6 +72,7 @@ public class Plot : MonoBehaviour
     {
         if (SeedSelectionUI.Instance.IsMenuOpen()) return;
         if (CompletionPopup.IsOpen) return;
+        if (SceneTransition.IsBusy) return; // onderweg naar een ander scherm
         if (forceCompostScreen != null && forceCompostScreen.activeSelf) return;
         if (nightOverlay != null && nightOverlay.activeInHierarchy && nightOverlayImage != null && nightOverlayImage.raycastTarget)
             return;
@@ -199,6 +200,11 @@ public class Plot : MonoBehaviour
                     ShopManager.UnlockSeed("tomato");
                 }
 
+                // Met de zeis: 2 tarwe of mais, bemest 2x zoveel en shiny 5x zoveel
+                int resources = 2;
+                if (composted) resources *= 2;
+                if (isShiny) resources *= 5;
+
                 if (SeedSelectionUI.ActiveSelectedTool == "scythe" && plantedPlant.seedType == "wheat")
                 {
                     // --- POPUP AANMAKEN ---
@@ -214,11 +220,11 @@ public class Plot : MonoBehaviour
                             // Popup positie = boven de plot
                             Vector3 screenPos = Camera.main.WorldToScreenPoint(transform.position);
 
-                            popup.Show(2, screenPos);
+                            popup.Show(resources, screenPos);
                         }
                     }
 
-                    CoinManager.Instance.AddWheat(2);
+                    CoinManager.Instance.AddWheat(resources);
 
                     if (PlayerPrefs.GetInt("animal_shop_unlocked", 0) == 0)
                     {
@@ -244,11 +250,11 @@ public class Plot : MonoBehaviour
                             // Popup positie = boven de plot
                             Vector3 screenPos = Camera.main.WorldToScreenPoint(transform.position);
 
-                            popup.Show(2, screenPos);
+                            popup.Show(resources, screenPos);
                         }
                     }
 
-                    CoinManager.Instance.AddCorn(2);
+                    CoinManager.Instance.AddCorn(resources);
                 }
 
                 else

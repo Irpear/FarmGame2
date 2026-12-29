@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PackingMinigame : MonoBehaviour
@@ -203,7 +202,7 @@ public class PackingMinigame : MonoBehaviour
         PlayerPrefs.SetInt("PackingStreak", streak);
         PlayerPrefs.Save();
 
-        CoinManager.Instance.AddCoins(MinigameController.Instance.GetReward());
+        MinigameController.Instance.GameFinished(true);
     }
 
     private void OnWrongOrder()
@@ -215,24 +214,12 @@ public class PackingMinigame : MonoBehaviour
         Correct = false;
 
         PlayerPrefs.SetInt("PackingStreak", 0);
+        MinigameController.Instance.GameFinished(false, "You messed up! The shopkeeper is disappointed and will do it himself");
     }
 
     private IEnumerator CloseMinigame()
     {
         yield return new WaitForSeconds(2.5f);
-        DayManager.Instance.taskLeft = false;
-        string rewardMessage = MinigameController.Instance.GetRewardMessage();
-        SceneManager.LoadScene("ShopScene");
-
-        if (Correct == true)
-        {
-            NotificationManager.Instance.ShowNotification(rewardMessage, 3f);
-            FindAnyObjectByType<MinigameController>()?.TaskCompleted();
-        }
-        else { NotificationManager.Instance.ShowNotification("You messed up! The shopkeeper is disappointed and will do it himself", 3f); }
-
-        Trophies.RecordMinigameResult(Correct);
-
+        MinigameController.Instance.ReturnToShop();
     }
-
 }

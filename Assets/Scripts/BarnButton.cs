@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -12,6 +13,10 @@ public class BarnButton : MonoBehaviour
     public Sprite barnSprite;
 
     public int barnCost = 300;
+
+    [Header("Prijskaartje (verdwijnt na het kopen)")]
+    public GameObject priceTag;
+    public TMP_Text costText;
 
     private const string PREF_KEY = "barn_unlocked";
 
@@ -55,6 +60,9 @@ public class BarnButton : MonoBehaviour
     {
         if (Purchased) barnButtonImage.sprite = barnSprite;
         else barnButtonImage.sprite = barnLockedSprite;
+
+        costText.text = barnCost.ToString();
+        priceTag.SetActive(!Purchased);
     }
 
 

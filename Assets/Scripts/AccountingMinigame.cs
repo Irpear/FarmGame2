@@ -1,7 +1,6 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class AccountingMinigame : MonoBehaviour
@@ -71,6 +70,8 @@ public class AccountingMinigame : MonoBehaviour
 
     void Update()
     {
+        if (done) return; // getekend of tijd op: de klok staat stil
+
         // Timer countdown
         if (timeRemaining > 0)
         {
@@ -78,7 +79,7 @@ public class AccountingMinigame : MonoBehaviour
 
             Timer.text = timeRemaining.ToString("F1");
 
-            if (timeRemaining <= 0 && done == false)
+            if (timeRemaining <= 0)
             {
                 TimeUp();
             }
@@ -124,6 +125,7 @@ public class AccountingMinigame : MonoBehaviour
     {
         profitText.text = answer;
         profitPlaceholder.SetActive(answer.Length == 0);
+        ButtonUtils.SetInteractable(signButton, answer.Length > 0); // pas tekenen als er iets is ingevuld
     }
 
     // Klaar met invullen: tekenen en typen doen niets meer
@@ -210,6 +212,7 @@ public class AccountingMinigame : MonoBehaviour
         Correct = false;
 
         PlayerPrefs.SetInt("AccountingStreak", 0);
+        MinigameController.Instance.GameFinished(false, "Wrong answer! The shopkeeper can't count on you and will do it himself");
 
         LockInput();
         StartCoroutine(CloseMinigame());
@@ -228,7 +231,7 @@ public class AccountingMinigame : MonoBehaviour
         PlayerPrefs.SetInt("AccountingStreak", streak);
         PlayerPrefs.Save();
 
-        CoinManager.Instance.AddCoins(MinigameController.Instance.GetReward());
+        MinigameController.Instance.GameFinished(true);
     }
 
     private void OnWrongAnswer()
@@ -240,6 +243,7 @@ public class AccountingMinigame : MonoBehaviour
         Correct = false;
 
         PlayerPrefs.SetInt("AccountingStreak", 0);
+        MinigameController.Instance.GameFinished(false, "Wrong answer! The shopkeeper can't count on you and will do it himself");
     }
 
     public float GetTimeRemaining()
@@ -255,21 +259,6 @@ public class AccountingMinigame : MonoBehaviour
     private IEnumerator CloseMinigame()
     {
         yield return new WaitForSeconds(2.5f);
-        //sign.SetActive(false);
-        //wrongStamp.SetActive(false);
-        //correctStamp.SetActive(false);
-        //minigamePanel.SetActive(false);
-        DayManager.Instance.taskLeft = false;
-        string rewardMessage = MinigameController.Instance.GetRewardMessage();
-        SceneManager.LoadScene("ShopScene");
-
-        if (Correct == true)
-        {
-            NotificationManager.Instance.ShowNotification(rewardMessage, 3f);
-            FindAnyObjectByType<MinigameController>()?.TaskCompleted();
-        }
-        else { NotificationManager.Instance.ShowNotification("Wrong answer! The shopkeeper can't count on you and will do it himself", 3f); }
-
-        Trophies.RecordMinigameResult(Correct);
+        MinigameController.Instance.ReturnToShop();
     }
 }

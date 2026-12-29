@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // Kiest een willekeurige minigame, toont eerst de opdrachtkaart en zet daarna het spel aan.
 public class MinigameController : MonoBehaviour
@@ -92,7 +93,11 @@ public class MinigameController : MonoBehaviour
     private void StartMinigame(GameObject panel)
     {
         PlayerPrefs.SetInt(ExplainedKey, 1);
-        PlayerPrefs.Save();
+
+        // Vanaf hier is de opdracht van vandaag gebruikt, en dat wordt meteen opgeslagen.
+        // De app afsluiten tijdens of na het spel geeft dus geen nieuwe kans.
+        DayManager.Instance.taskLeft = false;
+        SaveManager.SaveGame();
 
         panel.SetActive(true);
     }
@@ -106,12 +111,36 @@ public class MinigameController : MonoBehaviour
         return NextWin >= 2 ? baseReward + NextWin * bonusPerWin : baseReward;
     }
 
-    // Aanroepen vóór Trophies.RecordMinigameResult, want die telt de reeks op
-    public string GetRewardMessage()
+    // Moet vóór Trophies.RecordMinigameResult, want die telt de reeks op
+    private string GetRewardMessage()
     {
         return NextWin >= 2
             ? $"{NextWin} wins in a row! The shopkeeper pays you {GetReward()} coins"
             : $"You did well! The shopkeeper pays you {GetReward()} coins for your time";
+    }
+
+    private bool won;
+    private string resultMessage;
+
+    // Aanroepen zodra de uitslag bekend is: geeft de coins, telt de reeks en slaat meteen op
+    public void GameFinished(bool hasWon, string lostMessage = "")
+    {
+        won = hasWon;
+        resultMessage = won ? GetRewardMessage() : lostMessage;
+
+        if (won) CoinManager.Instance.AddCoins(GetReward());
+        Trophies.RecordMinigameResult(won);
+        SaveManager.SaveGame();
+    }
+
+    // Aanroepen als de speler de uitslag heeft gezien: terug naar de winkel met de melding
+    public void ReturnToShop()
+    {
+        SceneManager.LoadScene("ShopScene");
+        NotificationManager.Instance.ShowNotification(resultMessage, 3f);
+
+        if (won) TaskCompleted();
+        Trophies.CheckMinigameStreak();
     }
 
     public void TaskCompleted()

@@ -37,8 +37,9 @@ public class PlotUnlockBarrier : MonoBehaviour
         //if (EventSystem.current.IsPointerOverGameObject()) return;
 
         // UI checks die erboven kliks moeten blokkeren
-        if (NotificationManager.Instance.IsShowing()) return;
+        if (NotificationManager.Instance.IsUnderNotification(Input.mousePosition)) return; // tik op de melding zelf
         if (CompletionPopup.IsOpen) return;
+        if (SceneTransition.IsBusy) return;
         if (nightOverlayImage != null && nightOverlayImage.raycastTarget) return;
         if (forceCompostScreen != null && forceCompostScreen.activeSelf) return;
 

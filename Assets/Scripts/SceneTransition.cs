@@ -12,6 +12,18 @@ public class SceneTransition : MonoBehaviour
     public float fadeOutDuration = 0.5f; // Langer (naar zwart)
     public float fadeInDuration = 0.2f;  // Korter (van zwart)
 
+    private bool busy = false;
+
+    // true zolang het scherm zwart wordt of is, dan mag de speler nergens op kunnen tikken
+    public static bool IsBusy => Instance != null && Instance.busy;
+
+    // De zwarte laag vangt alle tikken op knoppen op. Veldjes kijken zelf naar IsBusy (zie Plot).
+    private void SetBusy(bool value)
+    {
+        busy = value;
+        fadeImage.raycastTarget = value;
+    }
+
     void Awake()
     {
         if (Instance == null)
@@ -27,11 +39,14 @@ public class SceneTransition : MonoBehaviour
 
     public void LoadSceneWithFade(string sceneName)
     {
+        if (busy) return; // dubbel getikt
         StartCoroutine(FadeAndLoad(sceneName));
     }
 
     private IEnumerator FadeAndLoad(string sceneName)
     {
+        SetBusy(true);
+
         // Fade out (zwart) - langzaam
         yield return StartCoroutine(Fade(1f, fadeOutDuration));
 
@@ -46,6 +61,8 @@ public class SceneTransition : MonoBehaviour
 
         // Fade in (transparant) - snel
         yield return StartCoroutine(Fade(0f, fadeInDuration));
+
+        SetBusy(false);
     }
 
     private IEnumerator Fade(float targetAlpha, float duration)
@@ -68,11 +85,14 @@ public class SceneTransition : MonoBehaviour
 
     public void SwitchPanels(System.Action switchAction)
     {
+        if (busy) return; // dubbel getikt
         StartCoroutine(FadeAndSwitchPanels(switchAction));
     }
 
     private IEnumerator FadeAndSwitchPanels(System.Action switchAction)
     {
+        SetBusy(true);
+
         // Kort naar zwart
         yield return StartCoroutine(Fade(1f, 0.15f));
 
@@ -81,5 +101,7 @@ public class SceneTransition : MonoBehaviour
 
         // Kort terug
         yield return StartCoroutine(Fade(0f, 0.15f));
+
+        SetBusy(false);
     }
 }

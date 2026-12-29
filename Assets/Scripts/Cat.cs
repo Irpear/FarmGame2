@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class Cat : MonoBehaviour
@@ -145,7 +144,7 @@ public class Cat : MonoBehaviour
 
         catStreak++;
 
-        CoinManager.Instance.AddCoins(MinigameController.Instance.GetReward());
+        MinigameController.Instance.GameFinished(true);
         StartCoroutine(CloseMinigame());
     }
 
@@ -160,25 +159,13 @@ public class Cat : MonoBehaviour
         Correct = false;
 
         Debug.Log("Cat game failed! Streak reset.");
+        MinigameController.Instance.GameFinished(false, "You messed up! The shopkeeper is disappointed and afraid");
         StartCoroutine(CloseMinigame());
     }
 
     private IEnumerator CloseMinigame()
     {
         yield return new WaitForSeconds(2.5f);
-        DayManager.Instance.taskLeft = false;
-        string rewardMessage = MinigameController.Instance.GetRewardMessage();
-        SceneManager.LoadScene("ShopScene");
-
-        if (Correct == true)
-        {
-            NotificationManager.Instance.ShowNotification(rewardMessage, 3f);
-            FindAnyObjectByType<MinigameController>()?.TaskCompleted();
-        }
-        else { NotificationManager.Instance.ShowNotification("You messed up! The shopkeeper is disappointed and afraid", 3f); }
-
-        Trophies.RecordMinigameResult(Correct);
-
+        MinigameController.Instance.ReturnToShop();
     }
-
 }

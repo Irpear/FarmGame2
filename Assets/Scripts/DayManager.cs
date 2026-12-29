@@ -46,6 +46,8 @@ public class DayManager : MonoBehaviour
 
     private bool saveLoaded = false;
 
+    private IEnumerator nightRoutine;
+
     private ComposterState composterState;
 
     [System.Serializable]
@@ -97,11 +99,25 @@ public class DayManager : MonoBehaviour
     // App gaat naar de achtergrond (op mobiel vaak de laatste kans om op te slaan)
     private void OnApplicationPause(bool paused)
     {
-        if (paused) SaveManager.SaveGame();
+        if (!paused) return;
+
+        FinishNightNow();
+        SaveManager.SaveGame();
+    }
+
+    // Gaat de app weg terwijl de nacht nog bezig is? Dan de rest van de nacht meteen afmaken
+    // (zonder de wachttijden), zodat de nieuwe dag gewoon opgeslagen wordt.
+    private void FinishNightNow()
+    {
+        if (!isEndingDay || nightRoutine == null) return;
+
+        StopCoroutine(nightRoutine);
+        while (nightRoutine.MoveNext()) { }
     }
 
     private void OnApplicationQuit()
     {
+        FinishNightNow();
         SaveManager.SaveGame();
     }
 
@@ -262,6 +278,8 @@ public class DayManager : MonoBehaviour
     public void EndDay()
     {
         if (isEndingDay) return;
+
+        SaveManager.SaveGame(); // eerst de avond opslaan, dan kan er vandaag niks meer kwijtraken
         isEndingDay = true;
 
         Debug.Log("Day " + currentDay + " ended.");
@@ -289,7 +307,8 @@ public class DayManager : MonoBehaviour
 
         ShopManager.ResetDailyStock();
 
-        StartCoroutine(NightRoutine(rain, storm));
+        nightRoutine = NightRoutine(rain, storm);
+        StartCoroutine(nightRoutine);
     }
 
     private void ProfitHighscoreCheck()

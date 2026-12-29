@@ -1,6 +1,6 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEngine.Rendering.DebugUI;
 
 public class ChickenCoop : MonoBehaviour
 {
@@ -17,6 +17,10 @@ public class ChickenCoop : MonoBehaviour
     public GameObject chicken2;
 
     public int coopCost = 80;
+
+    [Header("Prijskaartje (verdwijnt na het kopen)")]
+    public GameObject priceTag;
+    public TMP_Text costText;
 
 
     void Awake()
@@ -51,8 +55,11 @@ public class ChickenCoop : MonoBehaviour
 
     private void UpdateUI()
     {
-        if (PlayerPrefs.GetInt("coop_unlocked", 0) == 1) ChickenCoopImage.sprite = ChickenCoopSprite;
-        else ChickenCoopImage.sprite = ChickenCoopLockedSprite;
+        bool unlocked = PlayerPrefs.GetInt("coop_unlocked", 0) == 1;
+        ChickenCoopImage.sprite = unlocked ? ChickenCoopSprite : ChickenCoopLockedSprite;
+
+        costText.text = coopCost.ToString();
+        priceTag.SetActive(!unlocked);
     }
 
     public void ShowChickenCoop()

@@ -139,9 +139,16 @@ public class SeedSelectionUI : MonoBehaviour
         return selectionPanel.activeSelf;
     }
 
+    // "Empty hand": alles uit de hand, dus ook de gieter, zeis of compost
     public void ClearActiveSeed()
     {
+        DayManager.Instance?.ReturnHeldCompost();
+
         ActiveSelectedPlant = null;
+        ActiveSelectedTool = null;
+        ReturnWateringCan();
+        ReturnScythe();
+
         closeButton.gameObject.SetActive(false);
         selectionPanel.SetActive(false);
     }
