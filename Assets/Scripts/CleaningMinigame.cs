@@ -238,7 +238,7 @@ else
         else
         {
             audioSource.PlayOneShot(happyMan);
-            CoinManager.Instance.AddCoins(10);
+            CoinManager.Instance.AddCoins(MinigameController.Instance.GetReward());
             rewardGiven = true;
             StartCoroutine(CloseMinigame());
         }
@@ -248,11 +248,12 @@ else
     {
         yield return new WaitForSeconds(2.5f);
         DayManager.Instance.taskLeft = false;
+        string rewardMessage = MinigameController.Instance.GetRewardMessage();
         SceneManager.LoadScene("ShopScene");
 
         if (Correct == true)
         {
-            NotificationManager.Instance.ShowNotification("You did well! The shopkeeper pays you 10 coins for your time", 3f);
+            NotificationManager.Instance.ShowNotification(rewardMessage, 3f);
             FindAnyObjectByType<MinigameController>()?.TaskCompleted();
         }
         else { NotificationManager.Instance.ShowNotification("The floor is still dirty! The shopkeeper will do it himself", 3f); }

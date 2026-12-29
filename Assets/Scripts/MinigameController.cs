@@ -20,6 +20,14 @@ public class MinigameController : MonoBehaviour
     public MinigameInfo cleaningInfo;
     public MinigameInfo catInfo;
 
+    [Header("Beloning (alle minigames samen op rij gewonnen)")]
+    [Tooltip("Coins voor een gewonnen minigame")]
+    public int baseReward = 10;
+    [Tooltip("Extra coins per keer op rij gewonnen, vanaf de tweede: 2 op rij = 10 + 2, 3 op rij = 10 + 3, enz.")]
+    public int bonusPerWin = 1;
+
+    public static MinigameController Instance;
+
     [Header("Testen (werkt alleen in de Unity editor)")]
     public TestChoice testMinigame = TestChoice.Random;
     public bool testWithoutSteps = false; // doe alsof de speler dit spel al kent
@@ -32,6 +40,11 @@ public class MinigameController : MonoBehaviour
 
     // Per minigame onthouden we of de uitleg al eens getoond is
     private string ExplainedKey => $"minigame_explained_{ChosenMinigame}";
+
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     private void Start()
     {
@@ -52,6 +65,8 @@ public class MinigameController : MonoBehaviour
 
     private void ShowCard(bool showSteps)
     {
+        card.SetReward(GetReward());
+
         // De moeilijkheid komt uit de minigame zelf, zodat de kaart altijd klopt met het spel
         switch (ChosenMinigame)
         {
@@ -80,6 +95,23 @@ public class MinigameController : MonoBehaviour
         PlayerPrefs.Save();
 
         panel.SetActive(true);
+    }
+
+    // De hoeveelste winst op rij dit wordt als de speler nu wint
+    private static int NextWin => Trophies.MinigameWinStreak + 1;
+
+    // Hoeveel coins de speler krijgt als deze minigame gewonnen wordt
+    public int GetReward()
+    {
+        return NextWin >= 2 ? baseReward + NextWin * bonusPerWin : baseReward;
+    }
+
+    // Aanroepen vóór Trophies.RecordMinigameResult, want die telt de reeks op
+    public string GetRewardMessage()
+    {
+        return NextWin >= 2
+            ? $"{NextWin} wins in a row! The shopkeeper pays you {GetReward()} coins"
+            : $"You did well! The shopkeeper pays you {GetReward()} coins for your time";
     }
 
     public void TaskCompleted()

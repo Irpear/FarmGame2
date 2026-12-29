@@ -33,6 +33,7 @@ public class MinigameCard : MonoBehaviour
     public TextMeshProUGUI difficultyLabel;
     public TextMeshProUGUI difficultyValue;
     public TextMeshProUGUI streakValue;
+    public TextMeshProUGUI rewardValue;
     public Button startButton;
     public Button helpButton;
 
@@ -80,6 +81,11 @@ public class MinigameCard : MonoBehaviour
 
         gameObject.SetActive(true);
         StartCoroutine(PopIn());
+    }
+
+    public void SetReward(int coins)
+    {
+        rewardValue.text = coins.ToString();
     }
 
     private IEnumerator PopIn()

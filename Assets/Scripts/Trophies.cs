@@ -108,9 +108,11 @@ public static class Trophies
 
     // ---- 5. Minigames achter elkaar gewonnen (alle soorten samen) ----
     // Aanroepen aan het eind van elke minigame, verliezen zet de teller terug op 0
+    public static int MinigameWinStreak => PlayerPrefs.GetInt(MinigameStreakKey, 0);
+
     public static void RecordMinigameResult(bool won)
     {
-        int streak = won ? PlayerPrefs.GetInt(MinigameStreakKey, 0) + 1 : 0;
+        int streak = won ? MinigameWinStreak + 1 : 0;
         PlayerPrefs.SetInt(MinigameStreakKey, streak);
         PlayerPrefs.Save();
 

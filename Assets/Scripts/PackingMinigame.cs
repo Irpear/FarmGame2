@@ -84,7 +84,10 @@ public class PackingMinigame : MonoBehaviour
         {
             string randomSeed = seedTypes[Random.Range(0, seedTypes.Length)];
             correctOrder.Add(randomSeed);
-            displayImage.sprite = null;
+
+            // Even niets tonen, zodat je twee dezelfde zaadjes na elkaar ook ziet wisselen.
+            // Uitzetten en niet leegmaken: een Image zonder sprite is een wit vierkant.
+            displayImage.enabled = false;
             yield return new WaitForSeconds(0.1f);
 
             // Toon seed
@@ -200,7 +203,7 @@ public class PackingMinigame : MonoBehaviour
         PlayerPrefs.SetInt("PackingStreak", streak);
         PlayerPrefs.Save();
 
-        CoinManager.Instance.AddCoins(10);
+        CoinManager.Instance.AddCoins(MinigameController.Instance.GetReward());
     }
 
     private void OnWrongOrder()
@@ -218,11 +221,12 @@ public class PackingMinigame : MonoBehaviour
     {
         yield return new WaitForSeconds(2.5f);
         DayManager.Instance.taskLeft = false;
+        string rewardMessage = MinigameController.Instance.GetRewardMessage();
         SceneManager.LoadScene("ShopScene");
 
         if (Correct == true)
         {
-            NotificationManager.Instance.ShowNotification("You did well! The shopkeeper pays you 10 coins for your time", 3f);
+            NotificationManager.Instance.ShowNotification(rewardMessage, 3f);
             FindAnyObjectByType<MinigameController>()?.TaskCompleted();
         }
         else { NotificationManager.Instance.ShowNotification("You messed up! The shopkeeper is disappointed and will do it himself", 3f); }

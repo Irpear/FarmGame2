@@ -84,7 +84,7 @@ public class NotificationManager : MonoBehaviour
     {
         notificationText.text = message;
         notificationPanel.SetActive(true);
-        canvasGroup.blocksRaycasts = true;
+        canvasGroup.blocksRaycasts = false; // een melding is alleen om te lezen, tikken gaat erdoorheen
 
         // Fade in
         yield return StartCoroutine(FadeTo(1f, fadeDuration));
@@ -95,7 +95,6 @@ public class NotificationManager : MonoBehaviour
         // Fade out
         yield return StartCoroutine(FadeTo(0f, fadeDuration));
 
-        canvasGroup.blocksRaycasts = false;
         notificationPanel.SetActive(false);
     }
 

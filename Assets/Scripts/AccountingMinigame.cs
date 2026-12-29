@@ -21,8 +21,14 @@ public class AccountingMinigame : MonoBehaviour
     public TextMeshProUGUI totalExpense;
 
     [Header("Input & Button")]
-    public TMP_InputField profitInput;
+    public TextMeshProUGUI profitText;
+    public GameObject profitPlaceholder; // de puntjes, zichtbaar zolang er niets is ingevuld
+    public int maxDigits = 6;
     public Button signButton;
+
+    [Header("Cijfertoetsen")]
+    public RectTransform page;   // het blad met alle getallen
+    public RectTransform keypad; // de toetsen onderin beeld
 
     [Header("Number Ranges")]
     public int incomeMin = 50;
@@ -50,34 +56,17 @@ public class AccountingMinigame : MonoBehaviour
     private float timeRemaining;
     private bool done = false;
 
-    //private Canvas canvas;
-    //private RectTransform canvasRect;
-    //private Vector2 originalPosition;
-    //private bool isKeyboardOpen = false;
-
-    private RectTransform panelRect;
-    private Vector2 panelOriginalPos;
-
+    private string answer = "";
 
     void Start()
     {
-        SetupInputField();
+        FitPageAboveKeypad();
+        ShowAnswer();
         GenerateNumbers();
         signButton.onClick.AddListener(CheckAnswer);
 
         timeRemaining = GetStartTime();
         Debug.Log($"Accounting time limit: {timeRemaining}");
-
-        //canvas = GetComponentInParent<Canvas>();
-        //canvasRect = canvas.GetComponent<RectTransform>();
-        //originalPosition = canvasRect.anchoredPosition;
-
-        panelRect = minigamePanel.GetComponent<RectTransform>();
-        panelOriginalPos = panelRect.anchoredPosition;
-
-        profitInput.onSelect.AddListener(OnInputSelected);
-        profitInput.onDeselect.AddListener(OnInputDeselected);
-
     }
 
     void Update()
@@ -94,7 +83,6 @@ public class AccountingMinigame : MonoBehaviour
                 TimeUp();
             }
         }
-        //HandleKeyboard();
     }
 
     // Starttijd inclusief de aftrek voor de reeks, wordt ook op de opdrachtkaart getoond
@@ -104,12 +92,47 @@ public class AccountingMinigame : MonoBehaviour
         return Mathf.Max(timeLimit - (streak * timePenaltyPerStreak), minimumTimeLimit);
     }
 
-    private void SetupInputField()
+    // Op korte of brede schermen wordt het blad kleiner, zodat het tekenvak nooit achter de toetsen valt
+    private void FitPageAboveKeypad()
     {
-        // Zet input field op numeriek keyboard voor mobiel
-        profitInput.contentType = TMP_InputField.ContentType.IntegerNumber;
-        profitInput.characterLimit = 6; // Max 6 cijfers
-        profitInput.text = ""; // Start leeg
+        float room = ((RectTransform)page.parent).rect.height - keypad.rect.height;
+        float scale = Mathf.Min(1f, room / page.rect.height);
+        page.localScale = new Vector3(scale, scale, 1f);
+    }
+
+    // Wordt aangeroepen door de cijfertoetsen (KeypadKey)
+    public void TypeDigit(int digit)
+    {
+        if (done) return;
+
+        if (answer == "0") answer = ""; // geen getallen als 05
+        if (answer.Length >= maxDigits) return;
+
+        answer += digit;
+        ShowAnswer();
+    }
+
+    public void EraseDigit()
+    {
+        if (done || answer.Length == 0) return;
+
+        answer = answer.Substring(0, answer.Length - 1);
+        ShowAnswer();
+    }
+
+    private void ShowAnswer()
+    {
+        profitText.text = answer;
+        profitPlaceholder.SetActive(answer.Length == 0);
+    }
+
+    // Klaar met invullen: tekenen en typen doen niets meer
+    private void LockInput()
+    {
+        done = true;
+        ButtonUtils.SetInteractable(signButton, false);
+        foreach (Selectable key in keypad.GetComponentsInChildren<Selectable>())
+            ButtonUtils.SetInteractable(key, false);
     }
 
     private void GenerateNumbers()
@@ -156,11 +179,10 @@ public class AccountingMinigame : MonoBehaviour
     {
 
         sign.SetActive(true);
-        done = true;
-        ButtonUtils.SetInteractable(signButton, false);
+        LockInput();
 
         // Probeer input te parsen
-        if (int.TryParse(profitInput.text, out int playerAnswer))
+        if (int.TryParse(answer, out int playerAnswer))
         {
             if (playerAnswer == calculatedProfit)
             {
@@ -189,8 +211,8 @@ public class AccountingMinigame : MonoBehaviour
 
         PlayerPrefs.SetInt("AccountingStreak", 0);
 
+        LockInput();
         StartCoroutine(CloseMinigame());
-        ButtonUtils.SetInteractable(signButton, false);
     }
 
     private void OnCorrectAnswer()
@@ -206,7 +228,7 @@ public class AccountingMinigame : MonoBehaviour
         PlayerPrefs.SetInt("AccountingStreak", streak);
         PlayerPrefs.Save();
 
-        CoinManager.Instance.AddCoins(10);
+        CoinManager.Instance.AddCoins(MinigameController.Instance.GetReward());
     }
 
     private void OnWrongAnswer()
@@ -238,60 +260,16 @@ public class AccountingMinigame : MonoBehaviour
         //correctStamp.SetActive(false);
         //minigamePanel.SetActive(false);
         DayManager.Instance.taskLeft = false;
+        string rewardMessage = MinigameController.Instance.GetRewardMessage();
         SceneManager.LoadScene("ShopScene");
 
         if (Correct == true)
         {
-            NotificationManager.Instance.ShowNotification("You were correct! The shopkeeper pays you 10 coins for your time", 3f);
+            NotificationManager.Instance.ShowNotification(rewardMessage, 3f);
             FindAnyObjectByType<MinigameController>()?.TaskCompleted();
         }
         else { NotificationManager.Instance.ShowNotification("Wrong answer! The shopkeeper can't count on you and will do it himself", 3f); }
 
         Trophies.RecordMinigameResult(Correct);
-
     }
-
-//    private void HandleKeyboard()
-//    {
-//#if UNITY_ANDROID || UNITY_IOS
-//        if (TouchScreenKeyboard.visible && !isKeyboardOpen)
-//        {
-//            // Keyboard net geopend
-//            isKeyboardOpen = true;
-//            float keyboardHeight = GetKeyboardHeight();
-//            canvasRect.anchoredPosition = new Vector2(originalPosition.x, originalPosition.y + keyboardHeight);
-//        }
-//        else if (!TouchScreenKeyboard.visible && isKeyboardOpen)
-//        {
-//            // Keyboard net gesloten
-//            isKeyboardOpen = false;
-//            canvasRect.anchoredPosition = originalPosition;
-//        }
-//#endif
-//    }
-
-//    private float GetKeyboardHeight()
-//    {
-//#if UNITY_ANDROID || UNITY_IOS
-//        // Schat keyboard hoogte (ongeveer 40% van scherm hoogte)
-//        return Screen.height * 0.4f;
-//#else
-//        return 0f;
-//#endif
-//    }
-
-    private void OnInputSelected(string _)
-    {
-#if UNITY_ANDROID || UNITY_IOS
-        panelRect.anchoredPosition = panelOriginalPos + new Vector2(0, 800f);
-#endif
-    }
-
-    private void OnInputDeselected(string _)
-    {
-#if UNITY_ANDROID || UNITY_IOS
-        panelRect.anchoredPosition = panelOriginalPos;
-#endif
-    }
-
 }

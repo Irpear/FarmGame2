@@ -28,6 +28,7 @@ public class Cat : MonoBehaviour
     public AudioSource audioSource;
     public AudioClip angryCat;
     public AudioClip happyCat;
+    [Range(0f, 1f)] public float happyCatVolume = 0.25f;
     public RandomSound petSounds; // bij elke gelukte aai een willekeurig geluid hieruit
 
     private int catStreak
@@ -139,12 +140,12 @@ public class Cat : MonoBehaviour
 
         Debug.Log("Cat correct!");
 
-        audioSource.PlayOneShot(happyCat);
+        audioSource.PlayOneShot(happyCat, happyCatVolume);
         Correct = true;
 
         catStreak++;
 
-        CoinManager.Instance.AddCoins(10);
+        CoinManager.Instance.AddCoins(MinigameController.Instance.GetReward());
         StartCoroutine(CloseMinigame());
     }
 
@@ -166,11 +167,12 @@ public class Cat : MonoBehaviour
     {
         yield return new WaitForSeconds(2.5f);
         DayManager.Instance.taskLeft = false;
+        string rewardMessage = MinigameController.Instance.GetRewardMessage();
         SceneManager.LoadScene("ShopScene");
 
         if (Correct == true)
         {
-            NotificationManager.Instance.ShowNotification("You did well! The shopkeeper pays you 10 coins for your effort", 3f);
+            NotificationManager.Instance.ShowNotification(rewardMessage, 3f);
             FindAnyObjectByType<MinigameController>()?.TaskCompleted();
         }
         else { NotificationManager.Instance.ShowNotification("You messed up! The shopkeeper is disappointed and afraid", 3f); }

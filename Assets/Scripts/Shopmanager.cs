@@ -38,6 +38,16 @@ public class ShopManager : MonoBehaviour
     public TextMeshProUGUI grapeStock;
     public TextMeshProUGUI potatoStock;
 
+    [Header("Sold Out")]
+    [Tooltip("Kleur van het zakje als het uitverkocht is (wit = normaal)")]
+    public Color soldOutColor = new Color(0.65f, 0.65f, 0.58f);
+    public GameObject carrotSoldOut;
+    public GameObject tomatoSoldOut;
+    public GameObject wheatSoldOut;
+    public GameObject cornSoldOut;
+    public GameObject grapeSoldOut;
+    public GameObject potatoSoldOut;
+
     [Header("Seed Buttons")]
     public Button carrotButton;
     public Button tomatoButton;
@@ -80,6 +90,9 @@ public class ShopManager : MonoBehaviour
 
         SetButtonState(animalShopButton, (PlayerPrefs.GetInt("animal_shop_unlocked", 0) == 1));
         SetButtonState(minigameButton, (DayManager.Instance.taskLeft));
+
+        // SetButtonState zet alles op de zakjes aan, dus daarna de tellers en sold out bordjes weer goed zetten
+        UpdateStockTexts();
     }
 
     private void SetButtonState(Button button, bool unlocked)
@@ -138,12 +151,30 @@ public class ShopManager : MonoBehaviour
 
     private void UpdateStockTexts()
     {
-        if (carrotStock != null) carrotStock.text = GetStock("carrot").ToString();
-        if (tomatoStock != null) tomatoStock.text = GetStock("tomato").ToString();
-        if (wheatStock != null) wheatStock.text = GetStock("wheat").ToString();
-        if (cornStock != null) cornStock.text = GetStock("corn").ToString();
-        if (grapeStock != null) grapeStock.text = GetStock("grape").ToString();
-        if (potatoStock != null) potatoStock.text = GetStock("potato").ToString();
+        ShowStock("carrot", carrotStock, carrotSoldOut, carrotButton);
+        ShowStock("tomato", tomatoStock, tomatoSoldOut, tomatoButton);
+        ShowStock("wheat", wheatStock, wheatSoldOut, wheatButton);
+        ShowStock("corn", cornStock, cornSoldOut, cornButton);
+        ShowStock("grape", grapeStock, grapeSoldOut, grapeButton);
+        ShowStock("potato", potatoStock, potatoSoldOut, potatoButton);
+    }
+
+    // Toont "x4" op het zakje, of het sold out bordje met een grauw zakje als de voorraad op is
+    private void ShowStock(string seedType, TextMeshProUGUI stockText, GameObject soldOutSign, Button button)
+    {
+        if (!IsSeedUnlocked(seedType)) return; // vergrendelde zaadjes tonen niks (zie SetButtonState)
+
+        int stock = GetStock(seedType);
+        bool soldOut = stock <= 0;
+
+        if (stockText != null)
+        {
+            stockText.text = soldOut ? "" : $"x{stock}";
+            stockText.gameObject.SetActive(!soldOut);
+        }
+
+        if (soldOutSign != null) soldOutSign.SetActive(soldOut);
+        if (button != null && button.image != null) button.image.color = soldOut ? soldOutColor : Color.white;
     }
 
     private int GetStock(string seedType)
@@ -163,7 +194,6 @@ public class ShopManager : MonoBehaviour
 
         if (stock <= 0)
         {
-            // hier miss plaatje rood maken
             Debug.Log($"No {seedType} stock left!");
             return;
         }
