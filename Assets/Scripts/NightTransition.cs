@@ -4,16 +4,12 @@ using System.Collections;
 using TMPro;
 
 // End day: de camera beweegt omhoog, van de boerderij naar de nachtlucht, en daarna weer terug.
-// De nachtlucht (NightSky) hangt in de GameCanvas precies één scherm boven de boerderij.
+// Boven de boerderij hangt eerst de schemering (NightEdge), en daarboven de nachtlucht (NightSky).
 public class NightTransition : MonoBehaviour
 {
     [Header("Tijden (seconden)")]
-    public float panDuration = 1.5f;  // omhoog, en daarna even lang weer omlaag
+    public float panDuration = 1.9f;  // omhoog, en daarna even lang weer omlaag
     public float holdDuration = 2.5f; // zo lang blijft de nachtlucht met de tekst staan
-
-    [Header("Kleur")]
-    public Color skyColor = new Color32(29, 35, 115, 255); // zelfde kleur als de onderkant van de nachtachtergrond
-    [Range(0f, 1f)] public float dusk = 0.35f;             // hoe donker de boerderij wordt tijdens het bewegen
 
     [Header("Tekst")]
     public TextMeshProUGUI dayText;
@@ -21,10 +17,12 @@ public class NightTransition : MonoBehaviour
     public TextMeshProUGUI highscoreText;
 
     [Header("Onderdelen")]
-    public Image tapBlocker;      // ligt over de boerderij: wordt donker en houdt alle tikken tegen
-    public Image softEdge;        // zachte overgang tussen de boerderij en de lucht
-    public Image sky;             // egale kleur achter de nachtachtergrond
-    public Image nightBackground; // de tekening, altijd over de hele breedte en tegen de bovenkant
+    public Image tapBlocker;      // onzichtbaar, houdt 's nachts alle tikken op de boerderij tegen
+    public Image nightSky;        // de tekening van de nacht
+    public Image twilight;        // loopt van de daglucht naar de nacht (NightEdge.png)
+    [Range(0f, 0.9f)] public float twilightOverlap = 0.267f; // welk deel daarvan over de nachttekening heen vervaagt
+    public SpriteRenderer farmBackground;
+    public RectTransform nightView; // het stuk dat je 's nachts ziet, de tekst staat hierin
 
     private enum Phase { Farm, Up, Night, Down }
     private Phase phase = Phase.Farm;
@@ -44,10 +42,6 @@ public class NightTransition : MonoBehaviour
     private void Awake()
     {
         canvas = GetComponentInParent<Canvas>().rootCanvas;
-
-        // Een andere tekening met een andere vorm past zo vanzelf
-        Rect drawing = nightBackground.sprite.rect;
-        nightBackground.GetComponent<AspectRatioFitter>().aspectRatio = drawing.width / drawing.height;
 
         ShowSky(false);
         tapBlocker.color = Color.clear;
@@ -77,10 +71,11 @@ public class NightTransition : MonoBehaviour
         // De canvas staat normaal vast aan de camera. Nu even niet, anders beweegt hij met de camera mee.
         cam = canvas.worldCamera.transform;
         farmPosition = cam.position;
+        FitSky();
         canvas.renderMode = RenderMode.WorldSpace;
         ShowSky(true);
         nightPosition = farmPosition;
-        nightPosition.y = sky.rectTransform.TransformPoint(sky.rectTransform.rect.center).y;
+        nightPosition.y = nightView.TransformPoint(nightView.rect.center).y;
         Move(0f);
         yield return null; // het opslaan van de avond valt zo niet in de beweging
 
@@ -113,19 +108,36 @@ public class NightTransition : MonoBehaviour
     {
         float smooth = t * t * t * (t * (t * 6f - 15f) + 10f); // rustig op gang en rustig tot stilstand
         cam.position = Vector3.LerpUnclamped(farmPosition, nightPosition, smooth);
-
-        tapBlocker.color = WithAlpha(dusk * Mathf.SmoothStep(0f, 1f, t * 2f));
-        softEdge.color = WithAlpha(Mathf.SmoothStep(0f, 1f, t * 4f));
         HudFade = Mathf.SmoothStep(0f, 1f, t * 4f);
     }
 
-    private Color WithAlpha(float alpha) => new Color(skyColor.r, skyColor.g, skyColor.b, alpha);
+    // Zet de schemering precies op de bovenrand van de boerderij, en de nachttekening daar weer boven.
+    // Alles is even breed als de achtergrond van de boerderij en past zo op elk scherm.
+    private void FitSky()
+    {
+        Transform space = canvas.transform;
+        Vector2 screen = ((RectTransform)space).rect.size;
+        Vector3 farmLeft = space.InverseTransformPoint(farmBackground.bounds.min);
+        Vector3 farmRight = space.InverseTransformPoint(farmBackground.bounds.max);
+        float width = farmRight.x - farmLeft.x;
+        float aboveScreen = farmRight.y - ((RectTransform)space).rect.yMax; // op brede schermen steekt de boerderij uit
+
+        Vector2 edge = twilight.sprite.rect.size;
+        Vector2 edgeSize = edge * (width / edge.x);
+        twilight.rectTransform.sizeDelta = edgeSize;
+        twilight.rectTransform.anchoredPosition = new Vector2(0f, aboveScreen - 1f); // 1 overlap, dan nooit een kiertje
+
+        Vector2 drawing = nightSky.sprite.rect.size;
+        nightSky.rectTransform.sizeDelta = drawing * Mathf.Max(width / drawing.x, screen.y / drawing.y);
+        nightSky.rectTransform.anchoredPosition = new Vector2(0f, aboveScreen + edgeSize.y * (1f - twilightOverlap));
+
+        nightView.sizeDelta = screen;
+    }
 
     private void ShowSky(bool show)
     {
-        sky.color = skyColor;
-        sky.gameObject.SetActive(show);
-        softEdge.gameObject.SetActive(show);
+        nightSky.gameObject.SetActive(show);
+        twilight.gameObject.SetActive(show);
     }
 
     private void BackToFarm()
