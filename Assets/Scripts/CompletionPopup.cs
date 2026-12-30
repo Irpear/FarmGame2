@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.IO;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,11 +19,12 @@ public class CompletionPopup : MonoBehaviour
 
     [Header("Popup")]
     public GameObject popupPanel;    // staat uit, gaat aan bij uitspelen
-    public Text daysText;            // "You completed Farmhand in X days!"
+    public TMP_Text daysText;        // "You completed Farmhand in X days!"
     public GameObject buttonsGroup;  // knoppen, worden verborgen tijdens de screenshot
 
     [Header("Buttons")]
     public Button saveScreenshotButton;
+    public TMP_Text saveScreenshotText; // wordt even "Saved!" na het opslaan
     public Button shareButton;
     public Button restartButton;
     public Button continueButton;
@@ -140,10 +142,22 @@ public class CompletionPopup : MonoBehaviour
 
             NativeGallery.SaveImageToGallery(png, gameName, fileName, (success, path) =>
             {
-                if (success) NotificationManager.Instance.ShowNotification("Screenshot saved!");
-                else NotificationManager.Instance.ShowNotification("Could not save the screenshot");
+                // Op de knop zelf, want een gewone melding valt achter dit scherm
+                StartCoroutine(ShowSaveResult(success ? "Saved!" : "Not saved"));
             });
         }));
+    }
+
+    private IEnumerator ShowSaveResult(string result)
+    {
+        string normalText = saveScreenshotText.text;
+        saveScreenshotText.text = result;
+        saveScreenshotButton.interactable = false;
+
+        yield return new WaitForSeconds(2f);
+
+        saveScreenshotText.text = normalText;
+        saveScreenshotButton.interactable = true;
     }
 
     private void OnShare()

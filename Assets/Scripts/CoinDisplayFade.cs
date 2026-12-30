@@ -50,7 +50,7 @@ public class CoinDisplayFade : MonoBehaviour
         if (scene != null && scene.fadeImage != null) black = scene.fadeImage.color.a;
 
         NightTransition night = DayManager.Instance != null ? DayManager.Instance.nightTransition : null;
-        if (night != null && night.blackPanel != null) black = Mathf.Max(black, night.blackPanel.color.a);
+        if (night != null) black = Mathf.Max(black, night.HudFade);
 
         return black;
     }

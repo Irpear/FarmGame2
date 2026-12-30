@@ -11,8 +11,6 @@ public class DayManager : MonoBehaviour
     public int currentDay = 1;
     public TextMeshProUGUI dayButtonText;
 
-    public TextMeshProUGUI profitSummary;
-
     //// Event: scripts kunnen hiernaar luisteren
     //public event Action OnDayEnded;
 
@@ -47,6 +45,7 @@ public class DayManager : MonoBehaviour
     private bool saveLoaded = false;
 
     private IEnumerator nightRoutine;
+    private bool newHighscore;
 
     private ComposterState composterState;
 
@@ -145,9 +144,6 @@ public class DayManager : MonoBehaviour
         // Zoek de UI
         if (dayButtonText == null)
         dayButtonText = GameObject.Find("DayButtonText")?.GetComponent<TextMeshProUGUI>();
-
-        if (profitSummary == null)
-            profitSummary = GameObject.Find("ProfitSummary")?.GetComponent<TextMeshProUGUI>();
 
         // Zoek de button
         var btn = GameObject.Find("DayButton")?.GetComponent<UnityEngine.UI.Button>();
@@ -281,6 +277,7 @@ public class DayManager : MonoBehaviour
 
         SaveManager.SaveGame(); // eerst de avond opslaan, dan kan er vandaag niks meer kwijtraken
         isEndingDay = true;
+        SeedSelectionUI.Instance.HideSelectionMenu();
 
         Debug.Log("Day " + currentDay + " ended.");
 
@@ -290,11 +287,7 @@ public class DayManager : MonoBehaviour
 
         ProfitHighscoreCheck();
 
-        nightTransition.PlayTransition(() => {
-
-            Debug.Log("EndDay called. Now day is: " + currentDay);
-
-        });
+        nightTransition.PlayTransition();
 
         //events
         bool rain = Random.value <= (rainChancePercent / 100f);
@@ -316,15 +309,18 @@ public class DayManager : MonoBehaviour
         currentHighscore = PlayerPrefs.GetInt("myHighscore", 0);
         if (currentHighscore < CoinManager.Instance.profit)
         {
-            profitSummary.text = $"You earned {CoinManager.Instance.profit} coins today, which means you got a new highscore!";
-            NotificationManager.Instance.ShowNotification("Congratulations on the new highscore", 5f);
+            newHighscore = true;
+            currentHighscore = CoinManager.Instance.profit;
             PlayerPrefs.SetInt("myHighscore", CoinManager.Instance.profit);
         }
         else
         {
-            profitSummary.text = $"You earned {CoinManager.Instance.profit} coins today, your highscore is {currentHighscore}";
+            newHighscore = false;
         }
-            
+
+        // currentDay is al de nieuwe dag
+        nightTransition.ShowSummary(currentDay - 1, CoinManager.Instance.profit, currentHighscore, newHighscore);
+
         CoinManager.Instance.profit = 0;
     }
 
@@ -332,8 +328,8 @@ public class DayManager : MonoBehaviour
     // zodat de save nooit halverwege een dag staat.
     private IEnumerator NightRoutine(bool rain, bool storm)
     {
-        // 0.5s: gereedschap terug, machines + kippen, planten groeien
-        yield return new WaitForSeconds(0.5f);
+        // Boerderij uit beeld: gereedschap terug, machines + kippen, planten groeien
+        yield return new WaitUntil(() => !nightTransition.IsMovingUp);
 
         ReturnHeldCompost();
 
@@ -353,8 +349,8 @@ public class DayManager : MonoBehaviour
             plot.AdvanceDay();
         }
 
-        // 3s: weer
-        yield return new WaitForSeconds(2.5f);
+        // Weer
+        yield return null;
 
         if (rain)
         {
@@ -369,8 +365,15 @@ public class DayManager : MonoBehaviour
             ApplyStorm();
         }
 
-        // 3.5s: opgegeten gewassen
-        yield return new WaitForSeconds(0.5f);
+        // Weer terug op de boerderij: meldingen
+        yield return new WaitUntil(() => !nightTransition.IsPlaying);
+
+        if (newHighscore)
+        {
+            NotificationManager.Instance.ShowNotification("Congratulations on the new highscore", 5f);
+        }
+
+        // Opgegeten gewassen
         if (anyPlantsEaten == true)
         {
             NotificationManager.Instance.ShowNotification("You left your crops unharvested, the wild animals ate them!", 3f);
@@ -378,9 +381,7 @@ public class DayManager : MonoBehaviour
         }
         anyPlantsEaten = false;
 
-        // 4s: meldingen over het weer
-        yield return new WaitForSeconds(0.5f);
-
+        // Meldingen over het weer
         if (rain)
         {
             NotificationManager.Instance.ShowNotification("Nice, it rained last night!");

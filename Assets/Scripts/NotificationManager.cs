@@ -73,11 +73,20 @@ public class NotificationManager : MonoBehaviour
 
         while (notificationQueue.Count > 0)
         {
+            // Tijdens de nacht wachten, zodat er niets over de nachtlucht heen komt
+            yield return new WaitWhile(IsNight);
+
             NotificationData data = notificationQueue.Dequeue();
             yield return StartCoroutine(ShowNotificationCoroutine(data.message, data.duration));
         }
 
         isShowingNotification = false;
+    }
+
+    private bool IsNight()
+    {
+        DayManager day = DayManager.Instance;
+        return day != null && day.nightTransition != null && day.nightTransition.IsPlaying;
     }
 
     private IEnumerator ShowNotificationCoroutine(string message, float duration)
