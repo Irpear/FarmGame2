@@ -116,12 +116,12 @@ TextureImporter:
       name: GoldenEgg_0
       rect:
         serializedVersion: 2
-        x: 835
-        y: 235
-        width: 418
-        height: 524
+        x: 138
+        y: 57
+        width: 804
+        height: 958
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5b7e5569d360c2c4f8b5c16b36f04afe
     internalID: 0
     vertices: []
     indices: 

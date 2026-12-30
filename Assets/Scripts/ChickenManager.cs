@@ -117,7 +117,7 @@ public class ChickenManager : MonoBehaviour
     private void UpdateFoodCounts()
     {
         int animalFoodCount = CoinManager.Instance.animalFood;
-        animalFoodText.text = animalFoodCount > 0 ? $"Animal food ({animalFoodCount})" : "";
+        animalFoodText.text = animalFoodCount > 0 ? $"Animal feed ({animalFoodCount})" : "";
         ButtonUtils.SetInteractable(animalFoodButton, animalFoodCount > 0);
 
         int wheatCount = CoinManager.Instance.wheatResource;
@@ -125,7 +125,7 @@ public class ChickenManager : MonoBehaviour
         ButtonUtils.SetInteractable(wheatButton, wheatCount > 0);
 
         int animalFood2Count = CoinManager.Instance.animalFood2;
-        animalFood2Text.text = animalFood2Count > 0 ? $"Animal food 2 ({animalFood2Count})" : "";
+        animalFood2Text.text = animalFood2Count > 0 ? $"Premium feed ({animalFood2Count})" : "";
         ButtonUtils.SetInteractable(animalFood2Button, animalFood2Count > 0);
 
         int cornCount = CoinManager.Instance.cornResource;

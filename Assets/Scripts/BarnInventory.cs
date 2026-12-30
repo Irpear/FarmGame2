@@ -63,11 +63,11 @@ public class BarnInventory : MonoBehaviour
         ButtonUtils.SetInteractable(cornResourceButton, cornCount > 0);
         // Animal Food
         int animalFoodCount = CoinManager.Instance.animalFood;
-        animalFoodText.text = animalFoodCount > 0 ? $"Animal food ({animalFoodCount})" : "";
+        animalFoodText.text = animalFoodCount > 0 ? $"Animal feed ({animalFoodCount})" : "";
         ButtonUtils.SetInteractable(animalFoodButton, animalFoodCount > 0);
         // Animal Food 2
         int animalFood2Count = CoinManager.Instance.animalFood2;
-        animalFood2Text.text = animalFood2Count > 0 ? $"Animal food 2 ({animalFood2Count})" : "";
+        animalFood2Text.text = animalFood2Count > 0 ? $"Premium feed ({animalFood2Count})" : "";
         ButtonUtils.SetInteractable(animalFood2Button, animalFood2Count > 0);
 
     }
