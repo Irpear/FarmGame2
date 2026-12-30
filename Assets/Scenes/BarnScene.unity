@@ -321,7 +321,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: verdien 300 goud in 1 dag
+  m_Text: Earn 300 gold in a single day
 --- !u!222 &153649986
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -698,7 +698,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 349, y: 847}
+  m_AnchoredPosition: {x: 349, y: 725}
   m_SizeDelta: {x: 363.91, y: 222.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &291778348
@@ -1776,8 +1776,8 @@ Transform:
   m_GameObject: {fileID: 618420068}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0272, y: 1.1235, z: 1}
-  m_LocalScale: {x: 0.8122306, y: 0.8713391, z: 1}
+  m_LocalPosition: {x: 0.0272, y: 0.034, z: 1}
+  m_LocalScale: {x: 0.8122306, y: 0.8146255, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -2479,7 +2479,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 7.1}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -230.19472, y: 906.95044}
+  m_AnchoredPosition: {x: -230.19472, y: 784.9505}
   m_SizeDelta: {x: 25.79, y: 70.253}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &737948660
@@ -2507,16 +2507,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 737948660}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.20646036, w: 0.97845495}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1342433100}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 23.83}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -32.27, y: -236}
+  m_AnchoredPosition: {x: 72, y: 287}
   m_SizeDelta: {x: 420, y: 90}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &737948662
@@ -2548,7 +2548,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4293522933
   m_fontColor: {r: 0.9607843, g: 0.9607843, b: 0.9137255, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -2561,7 +2561,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -3659,7 +3659,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9986295
+      value: 0.9933728
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalRotation.x
@@ -3671,15 +3671,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.05233596
+      value: -0.114937216
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -40
+      value: 74
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -98
+      value: -83
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3691,7 +3691,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: -13.2
       objectReference: {fileID: 0}
     - target: {fileID: 5525708928047182981, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_Name
@@ -3700,6 +3700,14 @@ PrefabInstance:
     - target: {fileID: 6356137101047173731, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_text
       value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 6356137101047173731, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280688200
+      objectReference: {fileID: 0}
+    - target: {fileID: 6356137101047173731, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4144,7 +4152,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: oogst 500 planten
+  m_Text: Harvest 500 crops
 --- !u!222 &1026293355
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4914,7 +4922,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9986295
+      value: 0.9781476
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalRotation.x
@@ -4926,15 +4934,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.05233596
+      value: 0.20791169
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -40
+      value: -24.11
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -98
+      value: 143
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -4946,7 +4954,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 24
       objectReference: {fileID: 0}
     - target: {fileID: 5525708928047182981, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_Name
@@ -4955,6 +4963,14 @@ PrefabInstance:
     - target: {fileID: 6356137101047173731, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_text
       value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 6356137101047173731, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280688200
+      objectReference: {fileID: 0}
+    - target: {fileID: 6356137101047173731, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5062,7 +5078,7 @@ Transform:
   m_GameObject: {fileID: 1245361426}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.96, y: 13.2, z: 0}
+  m_LocalPosition: {x: -0.96, y: 11.426911, z: 0}
   m_LocalScale: {x: 0.7222, y: 0.6721, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5977,13 +5993,13 @@ MonoBehaviour:
     m_BestFit: 0
     m_MinSize: 1
     m_MaxSize: 232
-    m_Alignment: 0
+    m_Alignment: 1
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: koop alles
+  m_Text: Buy everything in the game
 --- !u!222 &1608215271
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -6904,7 +6920,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9986295
+      value: 0.9954213
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalRotation.x
@@ -6916,15 +6932,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.05233596
+      value: -0.09558515
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 116
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -160
+      value: -167
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -6936,7 +6952,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: -10.97
       objectReference: {fileID: 0}
     - target: {fileID: 5525708928047182981, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_Name
@@ -6945,6 +6961,14 @@ PrefabInstance:
     - target: {fileID: 6356137101047173731, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_text
       value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 6356137101047173731, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280688200
+      objectReference: {fileID: 0}
+    - target: {fileID: 6356137101047173731, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7101,7 +7125,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 57.64, y: 1003.81}
+  m_AnchoredPosition: {x: 57.64, y: 881.81006}
   m_SizeDelta: {x: 71.83, y: 63.18}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1899370836
@@ -7209,16 +7233,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2023273851}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: -0.123947844, w: 0.99228877}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2086565492}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -14.24}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.0000038147, y: -226}
+  m_AnchoredPosition: {x: 166, y: -204}
   m_SizeDelta: {x: 420, y: 90}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2023273853
@@ -7250,7 +7274,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4293522933
   m_fontColor: {r: 0.9607843, g: 0.9607843, b: 0.9137255, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -7263,7 +7287,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -8064,8 +8088,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -18, y: -468}
-  m_SizeDelta: {x: 474.29, y: 277.52}
+  m_AnchoredPosition: {x: -16.940002, y: -470}
+  m_SizeDelta: {x: 323.68, y: 277.52}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2137558913
 MonoBehaviour:
@@ -8100,7 +8124,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: plant 20 dezelfde planten
+  m_Text: Fill the field with the same crop
 --- !u!222 &2137558914
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8145,7 +8169,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -289, y: 461.32}
+  m_AnchoredPosition: {x: -317.3, y: 425.74}
   m_SizeDelta: {x: 200, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2142981564

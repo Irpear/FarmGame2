@@ -1063,7 +1063,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4280688200
   m_fontColor: {r: 0.28235295, g: 0.11764706, b: 0.14901961, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1930,6 +1930,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 987846856}
     m_Modifications:
+    - target: {fileID: 5614914322208734478, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280688200
+      objectReference: {fileID: 0}
     - target: {fileID: 7389913934012236226, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2043,6 +2047,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 987846856}
     m_Modifications:
+    - target: {fileID: 5614914322208734478, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280688200
+      objectReference: {fileID: 0}
     - target: {fileID: 7389913934012236226, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2753,7 +2761,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
+    rgba: 4280688200
   m_fontColor: {r: 0.28235295, g: 0.11764706, b: 0.14901961, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -3000,6 +3008,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 987846856}
     m_Modifications:
+    - target: {fileID: 5614914322208734478, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280688200
+      objectReference: {fileID: 0}
     - target: {fileID: 7389913934012236226, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -5352,6 +5364,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 987846856}
     m_Modifications:
+    - target: {fileID: 5614914322208734478, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280688200
+      objectReference: {fileID: 0}
     - target: {fileID: 7389913934012236226, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -5944,6 +5960,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 987846856}
     m_Modifications:
+    - target: {fileID: 5614914322208734478, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280688200
+      objectReference: {fileID: 0}
     - target: {fileID: 7389913934012236226, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -6057,6 +6077,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 987846856}
     m_Modifications:
+    - target: {fileID: 5614914322208734478, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280688200
+      objectReference: {fileID: 0}
     - target: {fileID: 7389913934012236226, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -6170,6 +6194,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 987846856}
     m_Modifications:
+    - target: {fileID: 5614914322208734478, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280688200
+      objectReference: {fileID: 0}
     - target: {fileID: 7389913934012236226, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -6733,6 +6761,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 987846856}
     m_Modifications:
+    - target: {fileID: 5614914322208734478, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280688200
+      objectReference: {fileID: 0}
     - target: {fileID: 7389913934012236226, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -8433,6 +8465,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 987846856}
     m_Modifications:
+    - target: {fileID: 5614914322208734478, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280688200
+      objectReference: {fileID: 0}
     - target: {fileID: 7389913934012236226, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -8803,11 +8839,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 254
+      value: 232.73
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 112
+      value: 97.62
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8823,7 +8859,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9986295
+      value: 0.9901829
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalRotation.x
@@ -8835,15 +8871,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.05233596
+      value: -0.13977793
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -10
+      value: 134.8
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -148
+      value: 39.9
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -8855,7 +8891,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3641323031513490719, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: -16.07
       objectReference: {fileID: 0}
     - target: {fileID: 5525708928047182981, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_Name
@@ -8864,6 +8900,14 @@ PrefabInstance:
     - target: {fileID: 6356137101047173731, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
       propertyPath: m_text
       value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 6356137101047173731, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280688200
+      objectReference: {fileID: 0}
+    - target: {fileID: 6356137101047173731, guid: 40da74d63a8745d4fad1fa788358a6b5, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8959,7 +9003,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4293522933
   m_fontColor: {r: 0.9607843, g: 0.9607843, b: 0.9137255, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -9440,6 +9484,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 987846856}
     m_Modifications:
+    - target: {fileID: 5614914322208734478, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280688200
+      objectReference: {fileID: 0}
     - target: {fileID: 7389913934012236226, guid: a4b06d3b1d0106f41974861df2365bb9, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -10185,7 +10233,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -160, y: -100.7}
+  m_AnchoredPosition: {x: -160, y: -100.70001}
   m_SizeDelta: {x: 465.66, y: 165.35}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2110251352
