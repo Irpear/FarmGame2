@@ -41,6 +41,7 @@ public class ChickenCoop : MonoBehaviour
 
             // pay
             CoinManager.Instance.AddCoins(-coopCost);
+            SoundManager.Play(s => s.buy);
             PlayerPrefs.SetInt("coop_unlocked", 1);
             PlayerPrefs.SetInt("processor_available", 1);
             PlayerPrefs.Save();

@@ -97,6 +97,9 @@ public class Composter : MonoBehaviour
 
     private void InsertDeadPlant()
     {
+        if (isTrashcan) SoundManager.Play(s => s.dropInTrashcan);
+        else SoundManager.Play(s => s.dropInComposter);
+
         isFull = true;
         isReady = false;
         UpdateVisual();

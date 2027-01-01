@@ -123,6 +123,7 @@ public class Chicken : MonoBehaviour
     public void OnChickenClicked()
     {
         Debug.Log($"Clicked on Chicken {chickenID}!");
+        SoundManager.Play(s => s.chicken);
         if (animator != null)
         {
             animator.SetTrigger("Click");

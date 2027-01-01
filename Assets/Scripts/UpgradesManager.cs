@@ -53,6 +53,7 @@ public class UpgradesManager : MonoBehaviour
 
         // pay
         CoinManager.Instance.AddCoins(-composterCost);
+        SoundManager.Play(s => s.buy);
         PlayerPrefs.SetInt("composter_unlocked", 1);
         PlayerPrefs.Save();
 
@@ -74,6 +75,7 @@ public class UpgradesManager : MonoBehaviour
 
         // pay
         CoinManager.Instance.AddCoins(-scytheCost);
+        SoundManager.Play(s => s.buy);
         PlayerPrefs.SetInt("scythe_unlocked", 1);
         PlayerPrefs.Save();
 
@@ -94,6 +96,7 @@ public class UpgradesManager : MonoBehaviour
 
         // pay
         CoinManager.Instance.AddCoins(-processorCost);
+        SoundManager.Play(s => s.buy);
         PlayerPrefs.SetInt("processor_unlocked", 1);
         PlayerPrefs.Save();
 
@@ -114,6 +117,7 @@ public class UpgradesManager : MonoBehaviour
 
         // pay
         CoinManager.Instance.AddCoins(-feeder2Cost);
+        SoundManager.Play(s => s.buy);
         PlayerPrefs.SetInt("feeder2_unlocked", 1);
         PlayerPrefs.SetInt("chicken2_available", 1);
         PlayerPrefs.Save();
@@ -136,6 +140,7 @@ public class UpgradesManager : MonoBehaviour
 
         // pay
         CoinManager.Instance.AddCoins(-plantBookCost);
+        SoundManager.Play(s => s.buy);
         PlayerPrefs.SetInt("plantbook_unlocked", 1);
         PlayerPrefs.Save();
 

@@ -27,6 +27,9 @@ public class Egg : MonoBehaviour
             _ => 5
         };
 
+        SoundManager.Play(s => s.pickUpEgg);
+        SoundManager.PlayAfter(0.2f, s => s.coins);
+
         CoinManager.Instance.AddCoins(value);
         NotificationManager.Instance.ShowNotification($"Collected {eggType} egg! +{value} coins");
 

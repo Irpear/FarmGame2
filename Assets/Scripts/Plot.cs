@@ -111,6 +111,7 @@ public class Plot : MonoBehaviour
                 }
                 else
                 {
+                    if (!isWatered) SoundManager.Play(s => s.water); // hier en niet in WaterPlant, want die doet ook de regen
                     WaterPlant();
                 }
             }
@@ -168,6 +169,7 @@ public class Plot : MonoBehaviour
             {
                 // Dead plant → in hand
                 SeedSelectionUI.ActiveSelectedTool = "deadPlant";
+                SoundManager.Play(s => s.pickUpDeadPlant);
                 Composter comp = FindAnyObjectByType<Composter>();
                 if (comp != null)
                 {
@@ -207,6 +209,8 @@ public class Plot : MonoBehaviour
 
                 if (SeedSelectionUI.ActiveSelectedTool == "scythe" && plantedPlant.seedType == "wheat")
                 {
+                    SoundManager.Play(s => s.scythe);
+
                     // --- POPUP AANMAKEN ---
                     if (wheatPopupPrefab != null)
                     {
@@ -220,7 +224,7 @@ public class Plot : MonoBehaviour
                             // Popup positie = boven de plot
                             Vector3 screenPos = Camera.main.WorldToScreenPoint(transform.position);
 
-                            popup.Show(resources, screenPos);
+                            popup.Show(resources, screenPos, isShiny ? SoundManager.EarnSound(true) : null);
                         }
                     }
 
@@ -237,6 +241,8 @@ public class Plot : MonoBehaviour
 
                 else if (SeedSelectionUI.ActiveSelectedTool == "scythe" && plantedPlant.seedType == "corn")
                 {
+                    SoundManager.Play(s => s.scythe);
+
                     // --- POPUP AANMAKEN ---
                     if (cornPopupPrefab != null)
                     {
@@ -250,7 +256,7 @@ public class Plot : MonoBehaviour
                             // Popup positie = boven de plot
                             Vector3 screenPos = Camera.main.WorldToScreenPoint(transform.position);
 
-                            popup.Show(resources, screenPos);
+                            popup.Show(resources, screenPos, isShiny ? SoundManager.EarnSound(true) : null);
                         }
                     }
 
@@ -259,6 +265,8 @@ public class Plot : MonoBehaviour
 
                 else
                 {
+                    SoundManager.PlayHarvest(plantedPlant.seedType);
+
                     // --- POPUP AANMAKEN ---
                     if (popupPrefab != null)
                     {
@@ -272,7 +280,7 @@ public class Plot : MonoBehaviour
                             // Popup positie = boven de plot
                             Vector3 screenPos = Camera.main.WorldToScreenPoint(transform.position);
 
-                            popup.Show(coins, screenPos);
+                            popup.Show(coins, screenPos, SoundManager.EarnSound(isShiny));
                         }
                     }
 
@@ -306,6 +314,8 @@ public class Plot : MonoBehaviour
         // Check of je genoeg seeds hebt
         if (SeedManager.Instance.UseSeeds(plant.seedType, 1))
         {
+            SoundManager.Play(s => s.plantSeed);
+
             plantedPlant = plant;
             growthStage = 1;
             chosenVariant = Random.Range(0, 4);
@@ -490,6 +500,7 @@ public class Plot : MonoBehaviour
     private void HarvestGrape()
     {
         grapeHarvestsDone++;
+        SoundManager.PlayHarvest("grape");
 
         Trophies.AddHarvest();
 
@@ -529,7 +540,7 @@ public class Plot : MonoBehaviour
             {
                 var popup = Instantiate(popupPrefab, canvas.transform);
                 Vector3 screenPos = Camera.main.WorldToScreenPoint(transform.position);
-                popup.Show(coins, screenPos);
+                popup.Show(coins, screenPos, SoundManager.EarnSound(isShiny));
             }
         }
 

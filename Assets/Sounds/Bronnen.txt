@@ -1,0 +1,30 @@
+BRONNEN VAN DE GELUIDEN (gedownload op 1 januari 2027)
+Alles mag gratis in het spel, ook commercieel, zonder credits. Dit lijstje is alleen voor jezelf.
+
+CC0, freesound.org/s/<nummer>
+  HarvestRoots 387083 Jofae | HarvestSoft 699493 Valenspire | HarvestGrain 209758 FolkaHarrie
+  EggPickup 882265 Qvantor | KeyPress 160678 BMacZero | Signature 611719 UnderASpell
+  Trophy 715067 SkySpeira | Scythe1 327894 Kreastricon62 | Scythe2 614161 videofueralle
+  DeadPlantPickup 106130 j1987 | FeedMachine 190967 dsmolenaers | CarHorn 423990 AmishRob
+  Coins 512216 Mateusz_Chenc | TrashcanDrop 427390 zembacraftworks | Water 240465 Godowan (niet meer gebruikt)
+  NightOwl 398734 Anthousai | NightThunder 159769 timgormly | NightRain 595717 _lynks
+  NightCrickets1 521843 MrFossy | NightCrickets2 633196 Patrick_Corra
+  PlantSeed 848748 (tap on felt) | CompostDrop 454064 (freesound.org/s/454064, ingekort)
+
+Mixkit Sound Effects Free License, mixkit.co (niet los doorgeven of doorverkopen)
+  ShinyHarvest 2000 | BarnDoor 195 (laatste kraakje eraf) | MorningStorm 2317
+
+Zelf gemaakt voor Farmhand (door Claude)
+  Water1-3, Buy, Button, Chicken1, Chicken2, MorningSunny, MorningRain
+
+Eigen opnames, kopie op gelijk volume (origineel staat in Assets/Sounds en Assets/Intro)
+  AngryCat, AngryMan, CatPet1-5, HappyCat, HappyMan, TrashCleanup, Intro
+
+MUZIEK, CC0
+  archive.org, Komiku: ChillOutTheme (It's time for adventure vol. 2),
+    AwkwardCuteDance, AnotherDayInTheCountrySide, Minigame_Cleaning = "The mini game" (The adventure goes on vol. 2),
+    FriendshipIsABeautifulLink (The adventure goes on vol. 1),
+    Minigame_Accounting = "Cat City" (Poupi's incredible adventures)
+  opengameart.org: HotSpringsTown (Kistol), GoodMorning (Cakeflaps),
+    Minigame_Packing en Minigame_Cat = "Cozy Puzzle" 1 en 3 (MintoDog)
+  Minigame_Cleaning en Minigame_Accounting zijn ingekort tot 32 seconden.

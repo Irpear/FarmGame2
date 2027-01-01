@@ -41,7 +41,7 @@ public static class Trophies
         PlayerPrefs.Save();
         Debug.Log($"Trophy unlocked: {id}");
 
-        NotificationManager.Instance?.ShowNotification("You earned a trophy! Check the barn.", 3f);
+        NotificationManager.Instance?.ShowNotification("You earned a trophy! Check the barn.", 3f, SoundManager.Instance?.trophy);
 
         if (AllUnlocked())
             CompletionPopup.OnGameCompleted();

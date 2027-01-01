@@ -5734,6 +5734,243 @@ MonoBehaviour:
   startCornSeeds: 0
   startGrapeSeeds: 0
   startPotatoSeeds: 0
+--- !u!1 &1135661629
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1135661632}
+  - component: {fileID: 1135661631}
+  - component: {fileID: 1135661630}
+  m_Layer: 0
+  m_Name: SoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1135661630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1135661629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e69ad6a66e543d84490e70969ed80143, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicPlayer
+  tracks:
+  - clip: {fileID: 8300000, guid: ba770f9e0a13e234f83830b987e25b4a, type: 3}
+    volume: 0.71
+  - clip: {fileID: 8300000, guid: 165c11ab24cfd404699f6f43efed4b4a, type: 3}
+    volume: 0.63
+  - clip: {fileID: 8300000, guid: 78598d5583db8774c891133266013fb3, type: 3}
+    volume: 0.5
+  - clip: {fileID: 8300000, guid: d9895244c88e0114cab0f6df655a7890, type: 3}
+    volume: 0.5
+  - clip: {fileID: 8300000, guid: e152f4ed5cf2d3f44846e1986b6fb6a1, type: 3}
+    volume: 0.5
+  - clip: {fileID: 8300000, guid: c1b21507c0f38a24592bba77d6c4cf71, type: 3}
+    volume: 0.52
+  accounting:
+    clip: {fileID: 8300000, guid: 44fc9e74f76e41d4b8f0fcc5b85f6de5, type: 3}
+    volume: 0.93
+  packing:
+    clip: {fileID: 8300000, guid: 46edc9466251e864da8da2410f87d5e4, type: 3}
+    volume: 0.33
+  cleaning:
+    clip: {fileID: 8300000, guid: 9c815191cfdbbef4b9a3f162e5f6e2f7, type: 3}
+    volume: 0.43
+  cat:
+    clip: {fileID: 8300000, guid: 1cad2d2ad33a70149b9e6e6eff4d369a, type: 3}
+    volume: 0.29
+  minSilence: 6
+  maxSilence: 15
+  trackFadeIn: 2
+  trackFadeOut: 4
+  switchFade: 0.8
+  nightVolume: 0.15
+--- !u!114 &1135661631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1135661629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9508f0af1322b8140840ffc3871d2425, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  plantSeed:
+    clips:
+    - {fileID: 8300000, guid: 80c361cfe6b64d3bafbaf32aea8a9cab, type: 3}
+    volume: 0.55
+  water:
+    clips:
+    - {fileID: 8300000, guid: 10009867349b43ab96f668dd9e9b903d, type: 3}
+    - {fileID: 8300000, guid: 7734ead8048c4f5d991b3026d50db702, type: 3}
+    - {fileID: 8300000, guid: 0e7a53c4514a4220a9193823d312778c, type: 3}
+    volume: 0.6
+  harvestRoots:
+    clips:
+    - {fileID: 8300000, guid: 3e080974e6802d44e96b52546ceba1a4, type: 3}
+    volume: 1
+  harvestSoft:
+    clips:
+    - {fileID: 8300000, guid: bf6b1690a03dfff4ca3e7e83872e54a4, type: 3}
+    volume: 1
+  harvestGrain:
+    clips:
+    - {fileID: 8300000, guid: 8760c165f3298af40a90473fd4f925e5, type: 3}
+    volume: 1
+  scythe:
+    clips:
+    - {fileID: 8300000, guid: 1c983b57f04e2ca478f64072eb60043a, type: 3}
+    - {fileID: 8300000, guid: bbc4d7c28dc83a449b275d8f13763d43, type: 3}
+    volume: 1
+  pickUpDeadPlant:
+    clips:
+    - {fileID: 8300000, guid: 8747a047b19b083419aa76b920efd4d4, type: 3}
+    volume: 0.8
+  dropInTrashcan:
+    clips:
+    - {fileID: 8300000, guid: e12030b4ad1946d4b9b82eb6c4877539, type: 3}
+    volume: 1
+  dropInComposter:
+    clips:
+    - {fileID: 8300000, guid: f329f9d87f4f4b9aa0cb4f9802d1566b, type: 3}
+    volume: 0.7
+  coins:
+    clips:
+    - {fileID: 8300000, guid: 3acf87524c512a942abfafc40f1e1350, type: 3}
+    volume: 1
+  shinyHarvest:
+    clips:
+    - {fileID: 8300000, guid: cf3727fd281517e4380d8c7f67408c95, type: 3}
+    volume: 1
+  buy:
+    clips:
+    - {fileID: 8300000, guid: cafd0e64ccb24d442b434cb4dd1587a5, type: 3}
+    volume: 1
+  chicken:
+    clips:
+    - {fileID: 8300000, guid: a13206f8d4f8845438310f4566d43a24, type: 3}
+    - {fileID: 8300000, guid: 4bb29d452484ec44aa8a431687973a3a, type: 3}
+    volume: 1
+  pickUpEgg:
+    clips:
+    - {fileID: 8300000, guid: 4541a9f473b314642a15667da397ecf6, type: 3}
+    volume: 1
+  feedMachine:
+    clips:
+    - {fileID: 8300000, guid: c5820a66626f1ee4c919f870d43b1e4a, type: 3}
+    volume: 0.8
+  cleanUpTrash:
+    clips:
+    - {fileID: 8300000, guid: efacb031256ecf942895db172965d218, type: 3}
+    volume: 0.8
+  barnDoor:
+    clips:
+    - {fileID: 8300000, guid: e33432d36896b064092bf3c58978b006, type: 3}
+    volume: 0.8
+  carHorn:
+    clips:
+    - {fileID: 8300000, guid: 68e49367359edc745b2500c436ac6cc4, type: 3}
+    volume: 0.8
+  button:
+    clips:
+    - {fileID: 8300000, guid: 5a6df054931278c4192160355ce2081f, type: 3}
+    volume: 1
+  trophy:
+    clips:
+    - {fileID: 8300000, guid: 51ce223bee822484082badda7d528f72, type: 3}
+    volume: 1
+  shopkeeperHappy:
+    clips:
+    - {fileID: 8300000, guid: afb4d7784668bea4789d3cec57d0ad2c, type: 3}
+    volume: 0.9
+  shopkeeperAngry:
+    clips:
+    - {fileID: 8300000, guid: 7fef6b5f52ca0dc40a4357390ed8e12b, type: 3}
+    volume: 0.9
+  catPet:
+    clips:
+    - {fileID: 8300000, guid: 89ca1d614bb10ad40bc4c774ad019abf, type: 3}
+    - {fileID: 8300000, guid: 8753f0bb905910540b824117058b7d4f, type: 3}
+    - {fileID: 8300000, guid: eade94393d2ad1e4a9692e8f029a7135, type: 3}
+    - {fileID: 8300000, guid: 18f040848f45de343a54cacb83e036e3, type: 3}
+    - {fileID: 8300000, guid: ace610baf643499458671a36a4204f66, type: 3}
+    volume: 0.9
+  catHappy:
+    clips:
+    - {fileID: 8300000, guid: acc6f8b0571a8df45aa24e300eb92a16, type: 3}
+    volume: 0.9
+  catAngry:
+    clips:
+    - {fileID: 8300000, guid: a53ac5b179fe28e48843937280a6e9fe, type: 3}
+    volume: 0.9
+  typeDigit:
+    clips:
+    - {fileID: 8300000, guid: 465c3c24bf905b345813e2df3b5e0b3d, type: 3}
+    volume: 1
+  signature:
+    clips:
+    - {fileID: 8300000, guid: 398e82eb0e039894a80bfa0caa1bebcd, type: 3}
+    volume: 0.8
+  owl:
+    clips:
+    - {fileID: 8300000, guid: 106bb01ceb914ec4e9f36134efeeaf40, type: 3}
+    volume: 0.75
+  crickets:
+    clips:
+    - {fileID: 8300000, guid: aa306e142a77951448721bb703d1be3c, type: 3}
+    - {fileID: 8300000, guid: af4d133a817c71343b42e8198371a874, type: 3}
+    volume: 0.35
+  rain:
+    clips:
+    - {fileID: 8300000, guid: 41fa6d4c6b723ad4d8a2e1947a9eb00d, type: 3}
+    volume: 0.6
+  thunder:
+    clips:
+    - {fileID: 8300000, guid: 83a1325af21d8ea4aa493f2200b9275d, type: 3}
+    volume: 0.95
+  rainDuringThunder: 0.67
+  owlDelay: 0.3
+  weatherDelay: 1.1
+  thunderDelay: 1.9
+  morning:
+    clips:
+    - {fileID: 8300000, guid: 0f9e8f2e91ad3a04ba4c77e34049272d, type: 3}
+    volume: 0.8
+  morningAfterRain:
+    clips:
+    - {fileID: 8300000, guid: 5331f352dea504548aaf98172fa85397, type: 3}
+    volume: 0.8
+  morningAfterStorm:
+    clips:
+    - {fileID: 8300000, guid: 8a2159f63a2d9884db943a91fa85805a, type: 3}
+    volume: 0.8
+--- !u!4 &1135661632
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1135661629}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1155524032
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11482,3 +11719,4 @@ SceneRoots:
   - {fileID: 1845648662}
   - {fileID: 1343647749}
   - {fileID: 1607204822}
+  - {fileID: 1135661632}

@@ -69,7 +69,7 @@ public class IntroPlayer : MonoBehaviour
         audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.playOnAwake = false;
         audioSource.clip = introSound;
-        audioSource.volume = soundVolume;
+        audioSource.volume = soundVolume * SoundSettings.EffectsVolume;
 
         CreateCanvas();
     }

@@ -57,6 +57,7 @@ public class AnimalManager : MonoBehaviour
 
         // pay
         CoinManager.Instance.AddCoins(-chicken1Cost);
+        SoundManager.Play(s => s.buy);
         Chicken.UnlockChicken(1);
         Trophies.CheckBuyEverything();
         UpdateUI();
@@ -73,6 +74,7 @@ public class AnimalManager : MonoBehaviour
 
         // pay
         CoinManager.Instance.AddCoins(-chicken2Cost);
+        SoundManager.Play(s => s.buy);
         Chicken.UnlockChicken(2);
         Trophies.CheckBuyEverything();
         UpdateUI();

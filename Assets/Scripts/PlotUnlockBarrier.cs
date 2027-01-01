@@ -46,6 +46,7 @@ public class PlotUnlockBarrier : MonoBehaviour
         if (CoinManager.Instance.coins >= unlockCost)
         {
             CoinManager.Instance.AddCoins(-unlockCost);
+            SoundManager.Play(s => s.buy);
 
             int plots = PlayerPrefs.GetInt("totalUnlockedPlots", 6);
             PlayerPrefs.SetInt("totalUnlockedPlots", plots + 1);
@@ -61,7 +62,6 @@ public class PlotUnlockBarrier : MonoBehaviour
             PlayerPrefs.Save();
             Trophies.CheckBuyEverything();
 
-            // geluid/particle hier eventueel
             Destroy(gameObject); // maakt plot eronder vrij
         }
         else

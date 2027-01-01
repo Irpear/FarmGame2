@@ -2,8 +2,8 @@ using UnityEngine;
 
 // Een lijstje geluiden waarvan er steeds één willekeurig wordt afgespeeld, nooit twee keer achter elkaar hetzelfde.
 // Gebruik in een script:
-//   public RandomSound petSounds;         → verschijnt als uitklapmenu in de Inspector
-//   petSounds.Play(audioSource);          → speelt er één af (doet niets als de lijst leeg is)
+//   public RandomSound catPet;            → verschijnt als uitklapmenu in de Inspector (zie SoundManager)
+//   SoundManager.Play(s => s.catPet);     → speelt er één af (doet niets als de lijst leeg is)
 
 [System.Serializable]
 public class RandomSound
@@ -13,13 +13,13 @@ public class RandomSound
 
     private AudioClip lastClip;
 
-    public void Play(AudioSource source)
+    public void Play(AudioSource source, float volumeScale = 1f)
     {
         AudioClip clip = Pick();
         if (clip == null || source == null) return;
 
         lastClip = clip;
-        source.PlayOneShot(clip, volume);
+        source.PlayOneShot(clip, volume * volumeScale);
     }
 
     // Kiest uit alle ingevulde geluiden, behalve het vorige (tenzij er maar één is)

@@ -44,6 +44,7 @@ public class BarnButton : MonoBehaviour
 
             // pay
             CoinManager.Instance.AddCoins(-barnCost);
+            SoundManager.Play(s => s.buy);
             Purchased = true;
 
             UpdateUI();
@@ -68,6 +69,9 @@ public class BarnButton : MonoBehaviour
 
     public void LoadBarn()
     {
+        if (SceneTransition.IsBusy) return; // dubbel getikt
+
+        SoundManager.Play(s => s.barnDoor);
         DayManager.Instance.SavePlotStates();
         SceneTransition.Instance.LoadSceneWithFade("BarnScene");
     }

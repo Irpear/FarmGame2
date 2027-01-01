@@ -610,7 +610,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 236678083}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -6809.4956}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.0001017, y: 1.0001017, z: 1.0001017}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -690,15 +690,15 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 291778346}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -6809.4956}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.0001017, y: 1.0001017, z: 1.0001017}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1091615683}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 349, y: 725}
+  m_AnchorMin: {x: 0.5, y: 0.842}
+  m_AnchorMax: {x: 0.5, y: 0.842}
+  m_AnchoredPosition: {x: 349, y: 0.08999634}
   m_SizeDelta: {x: 363.91, y: 222.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &291778348
@@ -1701,6 +1701,7 @@ GameObject:
   m_Component:
   - component: {fileID: 618420070}
   - component: {fileID: 618420069}
+  - component: {fileID: 618420071}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -1782,6 +1783,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &618420071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618420068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d22f625fbc4b44498a33aefe7d95676, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FitCameraBackground
+  onlyStretchWidth: 1
 --- !u!1 &691699126
 GameObject:
   m_ObjectHideFlags: 0
@@ -2471,15 +2485,15 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 727485201}
   m_LocalRotation: {x: 0, y: 0, z: 0.061919555, w: 0.99808115}
-  m_LocalPosition: {x: 0, y: 0, z: -6809.4956}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.0001017, y: 1.0001017, z: 1.0001017}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1091615683}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 7.1}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -230.19472, y: 784.9505}
+  m_AnchorMin: {x: 0.5, y: 0.87}
+  m_AnchorMax: {x: 0.5, y: 0.87}
+  m_AnchoredPosition: {x: -230.19, y: 0.69000244}
   m_SizeDelta: {x: 25.79, y: 70.253}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &737948660
@@ -3414,9 +3428,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1091615683}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -253, y: -826}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 236.14, y: 233.81}
   m_SizeDelta: {x: 413.6543, y: 408.9021}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &896587403
@@ -4226,7 +4240,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1053886394}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -6809.4956}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.0001017, y: 1.0001017, z: 1.0001017}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5225,8 +5239,6 @@ MonoBehaviour:
   - {fileID: 1238749019448462379, guid: 412890cdf84c3c5488141fbaee91a990, type: 3}
   - {fileID: 3816264212727696827, guid: 412890cdf84c3c5488141fbaee91a990, type: 3}
   frameDuration: 0.25
-  cleanupSound: {fileID: 8300000, guid: 235e0e782d25bde4e8858e63c1a8eefb, type: 3}
-  soundVolume: 1
   coinPopupPrefab: {fileID: 7453106165801772673, guid: 0e05bbb114af2d647bf6f019c77d1da3, type: 3}
   wheatPopupPrefab: {fileID: 0}
   cornPopupPrefab: {fileID: 0}
@@ -5527,7 +5539,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1441772649}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -6809.4956}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.0001017, y: 1.0001017, z: 1.0001017}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6457,7 +6469,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1762304756}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -6809.4956}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.0001017, y: 1.0001017, z: 1.0001017}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7117,15 +7129,15 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1870172934}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -6809.4956}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.0001017, y: 1.0001017, z: 1.0001017}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1091615683}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 57.64, y: 881.81006}
+  m_AnchorMin: {x: 0.5, y: 0.916}
+  m_AnchorMax: {x: 0.5, y: 0.916}
+  m_AnchoredPosition: {x: 57.64, y: 0.049987793}
   m_SizeDelta: {x: 71.83, y: 63.18}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1899370836
@@ -7154,7 +7166,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1899370836}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -6809.4956}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.0001017, y: 1.0001017, z: 1.0001017}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7810,8 +7822,6 @@ MonoBehaviour:
   - {fileID: 1238749019448462379, guid: 412890cdf84c3c5488141fbaee91a990, type: 3}
   - {fileID: 3816264212727696827, guid: 412890cdf84c3c5488141fbaee91a990, type: 3}
   frameDuration: 0.25
-  cleanupSound: {fileID: 8300000, guid: 235e0e782d25bde4e8858e63c1a8eefb, type: 3}
-  soundVolume: 1
   coinPopupPrefab: {fileID: 0}
   wheatPopupPrefab: {fileID: 7453106165801772673, guid: 0f6512dabd6fc864c9789e06f93adbd2, type: 3}
   cornPopupPrefab: {fileID: 0}
@@ -8161,7 +8171,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2142981562}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -6809.4956}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.0001017, y: 1.0001017, z: 1.0001017}
   m_ConstrainProportionsScale: 0
   m_Children: []

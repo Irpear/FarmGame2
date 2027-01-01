@@ -14,6 +14,9 @@ public class ClickHandler : MonoBehaviour
 
     public void LoadStore()
     {
+        if (SceneTransition.IsBusy) return; // dubbel getikt
+
+        SoundManager.Play(s => s.carHorn);
         DayManager.Instance.SavePlotStates();
         SceneTransition.Instance.LoadSceneWithFade("ShopScene");
     }
@@ -26,6 +29,10 @@ public class ClickHandler : MonoBehaviour
 
     public void LoadFarm()
     {
+        if (SceneTransition.IsBusy) return; // dubbel getikt
+
+        // Deze knop zit in de schuur en in de winkel
+        if (SceneManager.GetActiveScene().name == "BarnScene") SoundManager.Play(s => s.barnDoor);
         DayManager.Instance.SavePlotStates();
         SceneTransition.Instance.LoadSceneWithFade("FarmScene");
 

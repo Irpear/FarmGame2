@@ -48,6 +48,7 @@ public class StormTalisman : MonoBehaviour
 
         // Pay
         CoinManager.Instance.AddCoins(-cost);
+        SoundManager.Play(s => s.buy);
 
         // Apply effect once
         DayManager.Instance.stormChanceBasePercent += increasePercent;
@@ -75,7 +76,7 @@ public class StormTalisman : MonoBehaviour
         {
             costText.text = "MAX";
             percentageInfoText.text = $"Base storm chance\n= 1%";
-            ButtonUtils.SetInteractable(btn, false);
+            btn.enabled = false; // niet meer klikbaar, maar wel zichtbaar (SetInteractable zou hem onzichtbaar maken)
 
             if (purchasedSprite != null)
                 img.sprite = purchasedSprite;

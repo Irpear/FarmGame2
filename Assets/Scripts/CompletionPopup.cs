@@ -62,6 +62,9 @@ public class CompletionPopup : MonoBehaviour
         confirmYesButton.onClick.AddListener(OnConfirmRestart);
         confirmNoButton.onClick.AddListener(OnCancelRestart);
 
+        foreach (Button button in new[] { saveScreenshotButton, shareButton, restartButton, continueButton, confirmYesButton, confirmNoButton })
+            button.onClick.AddListener(() => SoundManager.Play(s => s.button));
+
         popupPanel.SetActive(false);
         confirmPanel.SetActive(false);
     }

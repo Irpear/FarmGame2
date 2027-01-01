@@ -201,6 +201,7 @@ public class ShopManager : MonoBehaviour
         if (CoinManager.Instance.coins >= price)
         {
             CoinManager.Instance.AddCoins(-price);
+            SoundManager.Play(s => s.coins);
             SeedManager.Instance.AddSeeds(seedType, 1);
             SetStock(seedType, stock - 1);
             UpdateTexts();

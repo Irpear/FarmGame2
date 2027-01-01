@@ -61,6 +61,7 @@ public class MinigameController : MonoBehaviour
         if (testWithoutSteps) showSteps = false;
 #endif
 
+        card.Started += () => MusicPlayer.PlayMinigame(ChosenMinigame);
         ShowCard(showSteps);
     }
 
@@ -126,6 +127,7 @@ public class MinigameController : MonoBehaviour
     public void GameFinished(bool hasWon, string lostMessage = "")
     {
         won = hasWon;
+        MusicPlayer.StopMinigame();
         resultMessage = won ? GetRewardMessage() : lostMessage;
 
         if (won) CoinManager.Instance.AddCoins(GetReward());
@@ -139,7 +141,11 @@ public class MinigameController : MonoBehaviour
         SceneManager.LoadScene("ShopScene");
         NotificationManager.Instance.ShowNotification(resultMessage, 3f);
 
-        if (won) TaskCompleted();
+        if (won)
+        {
+            SoundManager.Play(s => s.coins);
+            TaskCompleted();
+        }
         Trophies.CheckMinigameStreak();
     }
 

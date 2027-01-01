@@ -95,6 +95,7 @@ public class FoodProcessor : MonoBehaviour
 
     public void SelectWheat()
     {
+        SoundManager.Play(s => s.feedMachine);
         CoinManager.Instance.AddWheat(-1);
         full = true;
         wheat = true;
@@ -105,6 +106,7 @@ public class FoodProcessor : MonoBehaviour
 
     public void SelectCorn()
     {
+        SoundManager.Play(s => s.feedMachine);
         CoinManager.Instance.AddCorn(-1);
         full = true;
         wheat = false; // dus het is mais

@@ -6,6 +6,8 @@ using System.Collections.Generic;
 // zo aanroepen:
 // NotificationManager.Instance.ShowNotification("Not enough coins!");
 // NotificationManager.Instance.ShowNotification("Wrong tool!", 1.5f);
+// Met geluid erbij, dat klinkt precies als de melding in beeld komt (ook als hij eerst moet wachten):
+// NotificationManager.Instance.ShowNotification("Trophy!", 3f, SoundManager.Instance?.trophy);
 
 public class NotificationManager : MonoBehaviour
 {
@@ -25,6 +27,7 @@ public class NotificationManager : MonoBehaviour
     {
         public string message;
         public float duration;
+        public RandomSound sound;
     }
 
     void Awake()
@@ -46,7 +49,7 @@ public class NotificationManager : MonoBehaviour
             canvasGroup = notificationPanel.GetComponent<CanvasGroup>();
     }
 
-    public void ShowNotification(string message, float duration = -1)
+    public void ShowNotification(string message, float duration = -1, RandomSound sound = null)
     {
         // Als geen duration gegeven, gebruik default
         if (duration < 0) duration = displayDuration;
@@ -59,7 +62,7 @@ public class NotificationManager : MonoBehaviour
             }
         }
 
-        notificationQueue.Enqueue(new NotificationData { message = message, duration = duration });
+        notificationQueue.Enqueue(new NotificationData { message = message, duration = duration, sound = sound });
 
         if (!isShowingNotification)
         {
@@ -77,7 +80,7 @@ public class NotificationManager : MonoBehaviour
             yield return new WaitWhile(IsNight);
 
             NotificationData data = notificationQueue.Dequeue();
-            yield return StartCoroutine(ShowNotificationCoroutine(data.message, data.duration));
+            yield return StartCoroutine(ShowNotificationCoroutine(data));
         }
 
         isShowingNotification = false;
@@ -89,17 +92,19 @@ public class NotificationManager : MonoBehaviour
         return day != null && day.nightTransition != null && day.nightTransition.IsPlaying;
     }
 
-    private IEnumerator ShowNotificationCoroutine(string message, float duration)
+    private IEnumerator ShowNotificationCoroutine(NotificationData data)
     {
-        notificationText.text = message;
+        notificationText.text = data.message;
         notificationPanel.SetActive(true);
         canvasGroup.blocksRaycasts = false; // een melding is alleen om te lezen, tikken gaat erdoorheen
+
+        SoundManager.Play(data.sound);
 
         // Fade in
         yield return StartCoroutine(FadeTo(1f, fadeDuration));
 
         // Wacht
-        yield return new WaitForSeconds(duration);
+        yield return new WaitForSeconds(data.duration);
 
         // Fade out
         yield return StartCoroutine(FadeTo(0f, fadeDuration));

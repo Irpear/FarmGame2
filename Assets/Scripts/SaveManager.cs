@@ -120,7 +120,7 @@ public static class SaveManager
     {
         DeleteSave();
         PlayerPrefs.DeleteAll();
-        PlayerPrefs.Save();
+        SoundSettings.Save(); // geluid uit blijft geluid uit
 
         // Deze managers blijven tussen scenes bestaan, weghalen zodat ze bij de herstart vers beginnen
         if (DayManager.Instance != null) Object.Destroy(DayManager.Instance.gameObject);

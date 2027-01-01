@@ -300,6 +300,8 @@ public class DayManager : MonoBehaviour
 
         ShopManager.ResetDailyStock();
 
+        SoundManager.Instance?.PlayNight(nightTransition, rain, storm);
+
         nightRoutine = NightRoutine(rain, storm);
         StartCoroutine(nightRoutine);
     }

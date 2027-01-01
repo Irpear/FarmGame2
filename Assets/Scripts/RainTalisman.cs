@@ -45,6 +45,7 @@ public class RainTalisman : MonoBehaviour
 
         // pay
         CoinManager.Instance.AddCoins(-cost);
+        SoundManager.Play(s => s.buy);
 
         // level up
         Level++;
@@ -93,7 +94,7 @@ public class RainTalisman : MonoBehaviour
         {
             costText.text = "MAX";
             percentageInfoText.text = $"Rain chance\n= {DayManager.Instance.rainChancePercent}%";
-            ButtonUtils.SetInteractable(btn, false);
+            btn.enabled = false; // niet meer klikbaar, maar wel zichtbaar (SetInteractable zou hem onzichtbaar maken)
         }
         else
         {
@@ -105,7 +106,7 @@ public class RainTalisman : MonoBehaviour
             percentageInfoText.text = $"+{increasePercent}% chance to rain\n({current}% → {next}%)";
         }
 
-        // sprite update
+        // Het plaatje laat de talisman zien die je nu kunt kopen, en bij MAX de laatste
         if (img != null && levelSprites.Length > 0)
             img.sprite = levelSprites[Mathf.Min(Level, levelSprites.Length - 1)];
     }

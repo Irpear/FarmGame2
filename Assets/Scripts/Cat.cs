@@ -24,11 +24,6 @@ public class Cat : MonoBehaviour
     public int baseWakeUps = 3; // Start met 3 keer wakker worden
 
     public bool Correct;
-    public AudioSource audioSource;
-    public AudioClip angryCat;
-    public AudioClip happyCat;
-    [Range(0f, 1f)] public float happyCatVolume = 0.25f;
-    public RandomSound petSounds; // bij elke gelukte aai een willekeurig geluid hieruit
 
     private int catStreak
     {
@@ -121,9 +116,9 @@ public class Cat : MonoBehaviour
             isAwake = false;
             catImage.sprite = sleepingSprite;
 
-            // Bij de laatste aai speelt meteen het winstgeluid (happyCat), dus dan geen aai-geluid erdoorheen
+            // Bij de laatste aai speelt meteen het winstgeluid (catHappy), dus dan geen aai-geluid erdoorheen
             bool lastPet = currentWakeUp + 1 >= targetWakeUps;
-            if (!lastPet) petSounds.Play(audioSource);
+            if (!lastPet) SoundManager.Play(s => s.catPet);
         }
         else
         {
@@ -139,7 +134,7 @@ public class Cat : MonoBehaviour
 
         Debug.Log("Cat correct!");
 
-        audioSource.PlayOneShot(happyCat, happyCatVolume);
+        SoundManager.Play(s => s.catHappy);
         Correct = true;
 
         catStreak++;
@@ -155,7 +150,7 @@ public class Cat : MonoBehaviour
         catImage.sprite = angrySprite;
         catStreak = 0;
 
-        audioSource.PlayOneShot(angryCat);
+        SoundManager.Play(s => s.catAngry);
         Correct = false;
 
         Debug.Log("Cat game failed! Streak reset.");

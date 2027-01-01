@@ -286,8 +286,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IntroPlayer
   introVideo: {fileID: 32900000, guid: a3e4486881d08f64f9eb29a469cf029c, type: 3}
-  introSound: {fileID: 8300000, guid: 536316890f07ece4dac9a483f8c053a4, type: 3}
-  soundVolume: 1
+  introSound: {fileID: 8300000, guid: 5c43429425750f84cb570eb3e57d36f8, type: 3}
+  soundVolume: 0.8
   videoRotation: -90
   audioLead: 0.5
   fadeStartBeforeEnd: 0.4

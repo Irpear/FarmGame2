@@ -29,6 +29,7 @@ public class NightTransition : MonoBehaviour
 
     public bool IsPlaying => phase != Phase.Farm;
     public bool IsMovingUp => phase == Phase.Up;
+    public bool IsMovingDown => phase == Phase.Down;
 
     // 0 = geldbordje gewoon zichtbaar, 1 = weg. Verdwijnt in het eerste stukje van de beweging.
     public float HudFade { get; private set; }

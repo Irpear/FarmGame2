@@ -51,6 +51,8 @@ public class MinigameCard : MonoBehaviour
     public Sprite[] countdownSprites;   // 3, 2, 1. Leeg laten = niet aftellen
     public float countdownStep = 0.6f;  // seconden per cijfer
 
+    public event Action Started; // de speler drukt op Start, het aftellen begint
+
     private Action onStart;
     private Coroutine resizing;
     private bool stepsOpen;
@@ -113,6 +115,7 @@ public class MinigameCard : MonoBehaviour
     {
         if (started) return;
 
+        SoundManager.Play(s => s.button);
         stepsOpen = !stepsOpen;
         if (resizing != null) StopCoroutine(resizing);
         resizing = StartCoroutine(ResizeCard(stepsOpen ? 1f : 0f));
@@ -140,11 +143,13 @@ public class MinigameCard : MonoBehaviour
     {
         if (started) return;
         started = true;
+        SoundManager.Play(s => s.button);
         StartCoroutine(CountDownAndStart());
     }
 
     private IEnumerator CountDownAndStart()
     {
+        Started?.Invoke();
         cardGroup.blocksRaycasts = false;
 
         for (float elapsed = 0f; elapsed < 0.15f; elapsed += Time.deltaTime)

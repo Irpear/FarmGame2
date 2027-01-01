@@ -48,6 +48,7 @@ public class ShinyTalisman : MonoBehaviour
 
         // Pay
         CoinManager.Instance.AddCoins(-cost);
+        SoundManager.Play(s => s.buy);
 
         // Apply effect once
         DayManager.Instance.shinyChanceBasePercent += increasePercent;
@@ -76,7 +77,7 @@ public class ShinyTalisman : MonoBehaviour
         {
             costText.text = "MAX";
             percentageInfoText.text = $"Base shiny chance\n= 2%";
-            ButtonUtils.SetInteractable(btn, false);
+            btn.enabled = false; // niet meer klikbaar, maar wel zichtbaar (SetInteractable zou hem onzichtbaar maken)
 
             if (purchasedSprite != null)
                 img.sprite = purchasedSprite;

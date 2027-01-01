@@ -51,6 +51,8 @@ public class AccountingMinigame : MonoBehaviour
     public float timePenaltyPerStreak = 1f;
     public float minimumTimeLimit = 1f;
 
+    private const float signatureTime = 0.7f; // de winkelier reageert pas als het tekenen bijna klaar is
+
     private int calculatedProfit;
     private float timeRemaining;
     private bool done = false;
@@ -109,6 +111,7 @@ public class AccountingMinigame : MonoBehaviour
         if (answer == "0") answer = ""; // geen getallen als 05
         if (answer.Length >= maxDigits) return;
 
+        SoundManager.Play(s => s.typeDigit);
         answer += digit;
         ShowAnswer();
     }
@@ -117,6 +120,7 @@ public class AccountingMinigame : MonoBehaviour
     {
         if (done || answer.Length == 0) return;
 
+        SoundManager.Play(s => s.typeDigit);
         answer = answer.Substring(0, answer.Length - 1);
         ShowAnswer();
     }
@@ -181,6 +185,7 @@ public class AccountingMinigame : MonoBehaviour
     {
 
         sign.SetActive(true);
+        SoundManager.Play(s => s.signature);
         LockInput();
 
         // Probeer input te parsen
@@ -209,6 +214,7 @@ public class AccountingMinigame : MonoBehaviour
         Debug.Log("Time's up!");
 
         wrongStamp.SetActive(true);
+        SoundManager.Play(s => s.shopkeeperAngry);
         Correct = false;
 
         PlayerPrefs.SetInt("AccountingStreak", 0);
@@ -224,6 +230,7 @@ public class AccountingMinigame : MonoBehaviour
         Debug.Log("Correct!");
 
         correctStamp.SetActive(true);
+        SoundManager.PlayAfter(signatureTime, s => s.shopkeeperHappy);
         Correct = true;
 
         int streak = PlayerPrefs.GetInt("AccountingStreak", 0);
@@ -240,6 +247,7 @@ public class AccountingMinigame : MonoBehaviour
         Debug.Log("Wrong!");
 
         wrongStamp.SetActive(true);
+        SoundManager.PlayAfter(signatureTime, s => s.shopkeeperAngry);
         Correct = false;
 
         PlayerPrefs.SetInt("AccountingStreak", 0);

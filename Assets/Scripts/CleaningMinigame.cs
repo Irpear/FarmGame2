@@ -29,9 +29,6 @@ public class CleaningMinigame : MonoBehaviour
 
     public GameObject wrongYell;
     public GameObject correctYell;
-    public AudioSource audioSource;
-    public AudioClip angryMan;
-    public AudioClip happyMan;
 
     [Header("Streak Settings")]
     public int maxStreak = 9;
@@ -222,7 +219,7 @@ else
 
         wrongYell.SetActive(true);
         Correct = false;
-        audioSource.PlayOneShot(angryMan);
+        SoundManager.Play(s => s.shopkeeperAngry);
 
         PlayerPrefs.SetInt("CleaningStreak", 0);
         MinigameController.Instance.GameFinished(false, "The floor is still dirty! The shopkeeper will do it himself");
@@ -243,7 +240,7 @@ else
         PlayerPrefs.SetInt("CleaningStreak", streak);
         PlayerPrefs.Save();
 
-        audioSource.PlayOneShot(happyMan);
+        SoundManager.Play(s => s.shopkeeperHappy);
         MinigameController.Instance.GameFinished(true);
         StartCoroutine(CloseMinigame());
     }

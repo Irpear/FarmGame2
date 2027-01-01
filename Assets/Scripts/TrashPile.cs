@@ -44,8 +44,6 @@ public class TrashPile : MonoBehaviour
     [Header("Cleanup animation")]
     public Sprite[] cleanupFrames;       // vervangen na elkaar de vuilnis-sprite
     public float frameDuration = 0.1f;   // seconden per frame
-    public AudioClip cleanupSound;
-    [Range(0f, 1f)] public float soundVolume = 1f;
 
     [Header("Reward popups (optioneel)")]
     public HarvestPopup coinPopupPrefab;  // HarvestPopup prefab
@@ -99,11 +97,7 @@ public class TrashPile : MonoBehaviour
         foreach (Transform child in transform)
             child.gameObject.SetActive(false);
 
-        // Geluid op de camera afspelen, dan loopt het door als de stapel straks uitgaat
-        // (de camera in de schuur heeft geen MainCamera-tag, dus zoeken op AudioListener)
-        var listener = FindAnyObjectByType<AudioListener>();
-        if (cleanupSound != null && listener != null)
-            AudioSource.PlayClipAtPoint(cleanupSound, listener.transform.position, soundVolume);
+        SoundManager.Play(s => s.cleanUpTrash);
 
         // Animatie
         if (image != null && cleanupFrames != null)
@@ -151,11 +145,12 @@ public class TrashPile : MonoBehaviour
         for (int i = 0; i < popups.Count; i++)
         {
             float offset = (i - (popups.Count - 1) / 2f) * popupSpacing;
-            SpawnPopup(popups[i].prefab, popups[i].amount, offset);
+            SpawnPopup(popups[i].prefab, popups[i].amount, offset,
+                popups[i].prefab == coinPopupPrefab ? SoundManager.EarnSound(false) : null);
         }
     }
 
-    private void SpawnPopup(HarvestPopup prefab, int amount, float xOffset)
+    private void SpawnPopup(HarvestPopup prefab, int amount, float xOffset, RandomSound sound)
     {
         Canvas canvas = GetComponentInParent<Canvas>().rootCanvas;
 
@@ -168,6 +163,6 @@ public class TrashPile : MonoBehaviour
         popup.riseDistance *= scale;
 
         Vector3 pos = transform.position + new Vector3(xOffset * scale, 0f, 0f);
-        popup.Show(amount, pos);
+        popup.Show(amount, pos, sound);
     }
 }
