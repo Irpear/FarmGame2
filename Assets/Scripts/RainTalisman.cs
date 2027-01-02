@@ -9,7 +9,7 @@ public class RainTalisman : MonoBehaviour
     public int baseCost = 100;
     public int costIncrease = 10;
 
-    public float increasePercent = 10f; // +10% regen per level
+    public float increasePercent = 15f; // +15% regen per level
 
     public TextMeshProUGUI costText;
     public TextMeshProUGUI percentageInfoText;

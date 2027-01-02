@@ -127,7 +127,11 @@ public class MinigameController : MonoBehaviour
     public void GameFinished(bool hasWon, string lostMessage = "")
     {
         won = hasWon;
-        MusicPlayer.StopMinigame();
+
+        // De kat legt meteen de muziek stil. Bij inpakken en schoonvegen speelt die door tot de speler terug is in
+        // de winkel, en bij boekhouden stopt hij bij de stempel (AccountingMinigame).
+        if (ChosenMinigame == Minigame.Cat) MusicPlayer.StopMinigame();
+
         resultMessage = won ? GetRewardMessage() : lostMessage;
 
         if (won) CoinManager.Instance.AddCoins(GetReward());

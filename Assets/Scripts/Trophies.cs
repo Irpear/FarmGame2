@@ -69,6 +69,31 @@ public static class Trophies
         };
     }
 
+    // Vage hint voor een trofee die nog niet behaald is
+    public static string GetHint(TrophyId id)
+    {
+        return id switch
+        {
+            TrophyId.EarnInOneDay => "A day to remember",
+            TrophyId.FullField => "One-trick pony",
+            TrophyId.TotalHarvests => "Consistency is key",
+            TrophyId.BuyEverything => "The favourite customer",
+            TrophyId.MinigameStreak => "All we do is win",
+            _ => "???"
+        };
+    }
+
+    // Nog maar één trofee te gaan? Dan mag de speler weten wat hij daarvoor moet doen.
+    public static bool OnlyOneLeft()
+    {
+        int left = 0;
+        foreach (TrophyId id in System.Enum.GetValues(typeof(TrophyId)))
+        {
+            if (!IsUnlocked(id)) left++;
+        }
+        return left == 1;
+    }
+
     // ---- 1. Coins in één dag ----
     public static void CheckProfit()
     {

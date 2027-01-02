@@ -581,8 +581,8 @@ MonoBehaviour:
   angrySprite: {fileID: 3581535952110004746, guid: dd25e4548ea9638448a50e1baebb248e, type: 3}
   catImage: {fileID: 869662766}
   catButton: {fileID: 540294630}
-  minPauseTime: 2
-  maxPauseTime: 10
+  minPauseTime: 1.5
+  maxPauseTime: 6
   reactionTime: 1
   baseWakeUps: 3
   Correct: 0

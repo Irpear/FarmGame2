@@ -23,6 +23,7 @@ public class NightTransition : MonoBehaviour
     [Range(0f, 0.9f)] public float twilightOverlap = 0.267f; // welk deel daarvan over de nachttekening heen vervaagt
     public SpriteRenderer farmBackground;
     public RectTransform nightView; // het stuk dat je 's nachts ziet, de tekst staat hierin
+    public Ufo ufo;
 
     private enum Phase { Farm, Up, Night, Down }
     private Phase phase = Phase.Farm;
@@ -84,6 +85,7 @@ public class NightTransition : MonoBehaviour
 
         phase = Phase.Night;
         yield return new WaitForSeconds(holdDuration);
+        while (ufo != null && ufo.IsFlying) yield return null; // eerst de ufo voorbij laten gaan
 
         phase = Phase.Down;
         yield return Pan(1f, 0f);

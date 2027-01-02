@@ -51,7 +51,9 @@ public class AccountingMinigame : MonoBehaviour
     public float timePenaltyPerStreak = 1f;
     public float minimumTimeLimit = 1f;
 
-    private const float signatureTime = 0.7f; // de winkelier reageert pas als het tekenen bijna klaar is
+    [Header("Uitslag")]
+    [Tooltip("Zo lang na het tekenen komen de stempel en de winkelier (het tekengeluid duurt 1 seconde, ze overlappen dus een stukje)")]
+    public float resultDelay = 0.6f;
 
     private int calculatedProfit;
     private float timeRemaining;
@@ -204,7 +206,27 @@ public class AccountingMinigame : MonoBehaviour
         {
             OnWrongAnswer(); // Geen geldig getal ingevoerd
         }
-        StartCoroutine(CloseMinigame());
+        StartCoroutine(ShowResult());
+    }
+
+    // De uitslag is dan al opgeslagen, dit is alleen wat de speler ziet en hoort
+    private IEnumerator ShowResult()
+    {
+        yield return new WaitForSeconds(resultDelay);
+
+        MusicPlayer.StopMinigame();
+        if (Correct)
+        {
+            correctStamp.SetActive(true);
+            SoundManager.Play(s => s.shopkeeperHappy);
+        }
+        else
+        {
+            wrongStamp.SetActive(true);
+            SoundManager.Play(s => s.shopkeeperAngry);
+        }
+
+        yield return CloseMinigame();
     }
 
     private void TimeUp()
@@ -213,6 +235,7 @@ public class AccountingMinigame : MonoBehaviour
 
         Debug.Log("Time's up!");
 
+        MusicPlayer.StopMinigame();
         wrongStamp.SetActive(true);
         SoundManager.Play(s => s.shopkeeperAngry);
         Correct = false;
@@ -229,8 +252,6 @@ public class AccountingMinigame : MonoBehaviour
         // VOEG HIER JE CODE TOE VOOR CORRECT ANTWOORD
         Debug.Log("Correct!");
 
-        correctStamp.SetActive(true);
-        SoundManager.PlayAfter(signatureTime, s => s.shopkeeperHappy);
         Correct = true;
 
         int streak = PlayerPrefs.GetInt("AccountingStreak", 0);
@@ -246,8 +267,6 @@ public class AccountingMinigame : MonoBehaviour
         // VOEG HIER JE CODE TOE VOOR FOUT ANTWOORD
         Debug.Log("Wrong!");
 
-        wrongStamp.SetActive(true);
-        SoundManager.PlayAfter(signatureTime, s => s.shopkeeperAngry);
         Correct = false;
 
         PlayerPrefs.SetInt("AccountingStreak", 0);

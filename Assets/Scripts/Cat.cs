@@ -16,8 +16,8 @@ public class Cat : MonoBehaviour
     public Button catButton;
 
     [Header("Timing Settings")]
-    public float minPauseTime = 2f;
-    public float maxPauseTime = 9f;
+    public float minPauseTime = 1.5f;
+    public float maxPauseTime = 6f;
     public float reactionTime = 1f;
 
     [Header("Game Settings")]

@@ -54,6 +54,7 @@ public class MusicPlayer : MonoBehaviour
     private bool inMinigameScene;    // vanaf de start van een minigame tot je weer in de winkel bent
     private float calmFade;
     private float minigameFade;
+    private float leaveVolume;       // zo hard stond de minigamemuziek bij het teruggaan naar de winkel
     private float nightFade = 1f;
 
     private void Awake()
@@ -91,6 +92,7 @@ public class MusicPlayer : MonoBehaviour
     {
         StopMinigame();
         inMinigameScene = false;
+        leaveVolume = minigame.volume;
     }
 
     // ================= MINIGAMES =================
@@ -134,7 +136,8 @@ public class MusicPlayer : MonoBehaviour
 
     private void Update()
     {
-        float step = Time.unscaledDeltaTime / Mathf.Max(0.01f, switchFade);
+        // Het laden van een scene is één heel lang beeldje. Zonder deze grens slaat de muziek dan de fade over.
+        float step = Mathf.Min(Time.unscaledDeltaTime, 0.05f) / Mathf.Max(0.01f, switchFade);
         bool inMinigame = minigameTrack != null;
         float volume = SoundSettings.MusicVolume;
         bool musicOn = volume > 0f;
@@ -146,7 +149,8 @@ public class MusicPlayer : MonoBehaviour
         {
             if (inMinigame) minigame.volume = minigameFade * minigameTrack.volume * volume;
             else if (minigameFade <= 0f) minigame.Stop();
-            else minigame.volume = Mathf.Min(minigame.volume, minigameFade);
+            else if (inMinigameScene) minigame.volume = Mathf.Min(minigame.volume, minigameFade);
+            else minigame.volume = leaveVolume * minigameFade;
         }
 
         UpdateCalm(musicOn && !inMinigameScene, step);

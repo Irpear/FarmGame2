@@ -15,14 +15,14 @@ Mixkit Sound Effects Free License, mixkit.co (niet los doorgeven of doorverkopen
   ShinyHarvest 2000 | BarnDoor 195 (laatste kraakje eraf) | MorningStorm 2317
 
 Zelf gemaakt voor Farmhand (door Claude)
-  Water1-3, Buy, Button, Chicken1, Chicken2, MorningSunny, MorningRain
+  Water1-3, Buy, Button, Chicken1, Chicken2, MorningSunny, MorningRain, Ufo, AlienGiggle1-2, CatCloud
 
 Eigen opnames, kopie op gelijk volume (origineel staat in Assets/Sounds en Assets/Intro)
   AngryCat, AngryMan, CatPet1-5, HappyCat, HappyMan, TrashCleanup, Intro
 
 MUZIEK, CC0
   archive.org, Komiku: ChillOutTheme (It's time for adventure vol. 2),
-    AwkwardCuteDance, AnotherDayInTheCountrySide, Minigame_Cleaning = "The mini game" (The adventure goes on vol. 2),
+    AnotherDayInTheCountrySide, Minigame_Cleaning = "The mini game" (The adventure goes on vol. 2),
     FriendshipIsABeautifulLink (The adventure goes on vol. 1),
     Minigame_Accounting = "Cat City" (Poupi's incredible adventures)
   opengameart.org: HotSpringsTown (Kistol), GoodMorning (Cakeflaps),

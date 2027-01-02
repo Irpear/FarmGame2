@@ -21,6 +21,7 @@ public class SoundManager : MonoBehaviour
     public RandomSound pickUpDeadPlant;
     public RandomSound dropInTrashcan;
     public RandomSound dropInComposter;
+    [Tooltip("De speler tikt op de kattenwolk")] public RandomSound catCloud;
 
     [Header("Geld")]
     [Tooltip("Geld verdienen en zaadjes kopen")] public RandomSound coins;
@@ -53,6 +54,8 @@ public class SoundManager : MonoBehaviour
     [Tooltip("Rustige nacht: willekeurig één van deze, of geen krekels")] public RandomSound crickets;
     public RandomSound rain;
     public RandomSound thunder;
+    [Tooltip("De ufo schiet voorbij")] public RandomSound ufo;
+    [Tooltip("De speler tikt op de ufo")] public RandomSound alien;
     [Tooltip("Zoveel zachter is de regen als het ook onweert")]
     [Range(0f, 1f)] public float rainDuringThunder = 0.67f;
 

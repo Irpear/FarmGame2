@@ -16,6 +16,13 @@ public class SettingsMenu : MonoBehaviour
     public RectTransform panel;
     public float slideDuration = 0.3f;
 
+    [Header("Draaitje van het tandwiel")]
+    [Tooltip("45 graden is precies een tand verder (8 tanden). Bij het sluiten draait hij weer terug.")]
+    public float gearTurnDegrees = 45f;
+    public float gearTurnDuration = 0.3f;
+    [Tooltip("Zo lang wacht het scherm met omhoogkomen, zodat je het tandwiel ziet draaien.")]
+    public float waitForGear = 0.15f;
+
     [Header("Instellingen")]
     public Slider musicSlider;
     public Slider effectsSlider;
@@ -26,10 +33,13 @@ public class SettingsMenu : MonoBehaviour
     private bool open;
     private bool effectsChanged;
     private Coroutine sliding;
+    private Quaternion gearStart;
+    private float gearTurn; // 0 = ligt stil, 1 = helemaal gedraaid
 
     private void Awake()
     {
         shownY = panel.anchoredPosition.y;
+        gearStart = gearButton.transform.localRotation;
         outsideGroup = outsideButton.GetComponent<CanvasGroup>();
 
         musicSlider.SetValueWithoutNotify(SoundSettings.Music);
@@ -46,6 +56,7 @@ public class SettingsMenu : MonoBehaviour
     {
         panel.gameObject.SetActive(false);
         outsideButton.gameObject.SetActive(false);
+        TurnGear(0f);
     }
 
     // Naar een andere scene terwijl het scherm nog open is
@@ -58,6 +69,10 @@ public class SettingsMenu : MonoBehaviour
 
     private void Update()
     {
+        float gearTarget = open ? 1f : 0f;
+        if (gearTurn != gearTarget)
+            TurnGear(Mathf.MoveTowards(gearTurn, gearTarget, Mathf.Min(Time.deltaTime, 0.05f) / Mathf.Max(gearTurnDuration, 0.01f)));
+
         // Schuifje losgelaten: even laten horen hoe hard de geluiden nu zijn
         if (effectsChanged && !Input.GetMouseButton(0))
         {
@@ -80,10 +95,14 @@ public class SettingsMenu : MonoBehaviour
 
     private IEnumerator Slide()
     {
-        if (!panel.gameObject.activeSelf) Place(0f);
+        bool fromStart = !panel.gameObject.activeSelf;
+        if (fromStart) Place(0f);
         panel.gameObject.SetActive(true);
         outsideButton.gameObject.SetActive(true);
         outsideGroup.blocksRaycasts = open; // tijdens het dichtgaan kan de speler alweer verder
+
+        // Het donkere vlak staat al aan (nog onzichtbaar), dus tijdens het wachten kun je nergens anders op tikken
+        if (fromStart && open) yield return new WaitForSeconds(waitForGear);
 
         float from = outsideGroup.alpha;
         float to = open ? 1f : 0f;
@@ -105,6 +124,12 @@ public class SettingsMenu : MonoBehaviour
     {
         panel.anchoredPosition = new Vector2(panel.anchoredPosition.x, Mathf.Lerp(HiddenY, shownY, amount));
         outsideGroup.alpha = amount;
+    }
+
+    private void TurnGear(float amount)
+    {
+        gearTurn = amount;
+        gearButton.transform.localRotation = gearStart * Quaternion.Euler(0f, 0f, -gearTurnDegrees * Mathf.SmoothStep(0f, 1f, amount));
     }
 
     private void OnMusicChanged(float value)

@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Op elk trofee-object op de plank zetten en in de Inspector kiezen welke trofee het is.
-// Niet behaald: zwart silhouet + "???". Behaald: originele afbeelding + beschrijving.
+// Niet behaald: zwart silhouet + een vage hint. Behaald: originele afbeelding + beschrijving.
+// Is dit de laatste trofee, dan staat bij het silhouet ook al wat je ervoor moet doen.
 public class TrophyDisplay : MonoBehaviour
 {
     public TrophyId trophy;
@@ -31,6 +32,8 @@ public class TrophyDisplay : MonoBehaviour
             trophyImage.color = unlocked ? Color.white : Color.black;
 
         if (descriptionText != null)
-            descriptionText.text = unlocked ? Trophies.GetDescription(trophy) : "???";
+            descriptionText.text = unlocked || Trophies.OnlyOneLeft()
+                ? Trophies.GetDescription(trophy)
+                : Trophies.GetHint(trophy);
     }
 }
