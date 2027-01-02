@@ -56,6 +56,7 @@ public class SoundManager : MonoBehaviour
     public RandomSound thunder;
     [Tooltip("De ufo schiet voorbij")] public RandomSound ufo;
     [Tooltip("De speler tikt op de ufo")] public RandomSound alien;
+    [Tooltip("Ufofeest na een graancirkel, deze klinken door elkaar")] public RandomSound ufoParty;
     [Tooltip("Zoveel zachter is de regen als het ook onweert")]
     [Range(0f, 1f)] public float rainDuringThunder = 0.67f;
 

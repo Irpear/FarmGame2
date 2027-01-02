@@ -32,6 +32,8 @@ public class Ufo : MonoBehaviour, IPointerDownHandler
 
     public bool IsFlying { get; private set; }
 
+    public bool WasTapped { get; private set; } // afgelopen nacht, voor de hint van CropCircles
+
     private int taps;
     private bool greeted;
 
@@ -46,7 +48,9 @@ public class Ufo : MonoBehaviour, IPointerDownHandler
         taps = 0;
         IsFlying = false;
         ufoImage.enabled = false;
+        WasTapped = false;
 
+        if (IsParty) return; // dan vliegen er al genoeg
         if (Random.value < chancePerNight) StartCoroutine(FlyByItself());
     }
 
@@ -55,8 +59,12 @@ public class Ufo : MonoBehaviour, IPointerDownHandler
         IsFlying = false;
     }
 
+    private bool IsParty => nightTransition.cropCircles.Tonight != null;
+
     private void OnMoonTapped()
     {
+        if (IsParty) return;
+
         taps++;
         if (taps != moonTaps) return;
 
@@ -72,6 +80,7 @@ public class Ufo : MonoBehaviour, IPointerDownHandler
         if (greeted || eventData.pointerCurrentRaycast.gameObject != ufoImage.gameObject) return;
 
         greeted = true; // één keer per vlucht
+        WasTapped = true;
         SoundManager.Play(s => s.alien);
     }
 

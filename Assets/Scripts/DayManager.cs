@@ -287,6 +287,7 @@ public class DayManager : MonoBehaviour
 
         ProfitHighscoreCheck();
 
+        nightTransition.cropCircles.CheckTonight(allPlots);
         nightTransition.PlayTransition();
 
         //events
@@ -367,6 +368,8 @@ public class DayManager : MonoBehaviour
             ApplyStorm();
         }
 
+        nightTransition.cropCircles.GiveGift();
+
         // Weer terug op de boerderij: meldingen
         yield return new WaitUntil(() => !nightTransition.IsPlaying);
 
@@ -400,6 +403,8 @@ public class DayManager : MonoBehaviour
                 NotificationManager.Instance.ShowNotification("A new talisman is available in the store", 3f);
             }
         }
+
+        nightTransition.cropCircles.ShowHint();
 
         // Nacht klaar → opslaan
         SavePlotStates();

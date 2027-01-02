@@ -24,6 +24,8 @@ public class NightTransition : MonoBehaviour
     public SpriteRenderer farmBackground;
     public RectTransform nightView; // het stuk dat je 's nachts ziet, de tekst staat hierin
     public Ufo ufo;
+    public CropCircles cropCircles; // na een graancirkel is het ufofeest
+    public UfoParty ufoParty;
 
     private enum Phase { Farm, Up, Night, Down }
     private Phase phase = Phase.Farm;
@@ -34,6 +36,9 @@ public class NightTransition : MonoBehaviour
 
     // 0 = geldbordje gewoon zichtbaar, 1 = weg. Verdwijnt in het eerste stukje van de beweging.
     public float HudFade { get; private set; }
+
+    // 0 = boerderij in beeld, 1 = nachtlucht in beeld
+    public float Progress { get; private set; }
 
     private Canvas canvas;
     private Transform cam;
@@ -79,12 +84,16 @@ public class NightTransition : MonoBehaviour
         nightPosition = farmPosition;
         nightPosition.y = nightView.TransformPoint(nightView.rect.center).y;
         Move(0f);
+
+        CropCircles.Circle circle = cropCircles.Tonight;
+        if (circle != null) ufoParty.StartParty(circle.color, canvas.worldCamera);
+
         yield return null; // het opslaan van de avond valt zo niet in de beweging
 
         yield return Pan(0f, 1f);
 
         phase = Phase.Night;
-        yield return new WaitForSeconds(holdDuration);
+        yield return new WaitForSeconds(circle != null ? ufoParty.duration : holdDuration);
         while (ufo != null && ufo.IsFlying) yield return null; // eerst de ufo voorbij laten gaan
 
         phase = Phase.Down;
@@ -111,6 +120,7 @@ public class NightTransition : MonoBehaviour
     {
         float smooth = t * t * t * (t * (t * 6f - 15f) + 10f); // rustig op gang en rustig tot stilstand
         cam.position = Vector3.LerpUnclamped(farmPosition, nightPosition, smooth);
+        Progress = t;
         HudFade = Mathf.SmoothStep(0f, 1f, t * 4f);
     }
 
@@ -145,6 +155,7 @@ public class NightTransition : MonoBehaviour
 
     private void BackToFarm()
     {
+        ufoParty.StopParty();
         cam.position = farmPosition;
         canvas.renderMode = RenderMode.ScreenSpaceCamera;
         ShowSky(false);
