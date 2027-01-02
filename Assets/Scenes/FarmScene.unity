@@ -918,6 +918,107 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 1
   m_TargetDisplay: 0
+--- !u!1 &148676161
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 148676165}
+  - component: {fileID: 148676164}
+  - component: {fileID: 148676163}
+  - component: {fileID: 148676162}
+  m_Layer: 5
+  m_Name: UfoDance
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &148676162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 148676161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 807c70acfd87d8a44af70e14a68165e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UfoDance
+  duration: 9
+  frames:
+  - {fileID: 2909285623872453692, guid: 589b546dac134649bf8799b1ba0da401, type: 3}
+  - {fileID: 2587285997067368565, guid: 2cad2584e65b463a8ae7e720250bf43b, type: 3}
+  imageSize: {x: 300, y: 190}
+  nightTransition: {fileID: 2017309771}
+  ufoScale: 0.33
+  moveTime: 0.9
+  frameTime: 0.375
+  colorSpeed: 0.1
+  brightness: 1.6
+--- !u!114 &148676163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 148676161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!223 &148676164
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 148676161}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 6
+  m_TargetDisplay: 0
+--- !u!224 &148676165
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 148676161}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2017309768}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &153189683
 GameObject:
   m_ObjectHideFlags: 0
@@ -1905,6 +2006,109 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 337408030}
   m_CullTransparentMesh: 1
+--- !u!1 &451280357
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 451280361}
+  - component: {fileID: 451280360}
+  - component: {fileID: 451280359}
+  - component: {fileID: 451280358}
+  m_Layer: 5
+  m_Name: Mothership
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &451280358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 451280357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dba58f2ca5c6fe4aad925003513dc1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mothership
+  duration: 7.5
+  frames:
+  - {fileID: 2909285623872453692, guid: 589b546dac134649bf8799b1ba0da401, type: 3}
+  - {fileID: 2587285997067368565, guid: 2cad2584e65b463a8ae7e720250bf43b, type: 3}
+  imageSize: {x: 300, y: 190}
+  nightTransition: {fileID: 2017309771}
+  width: 1.7
+  height: 170
+  frameTime: 0.55
+  darkness: 0.6
+  shake: 9
+  escorts: 14
+  escortSize: {x: 0.3, y: 0.5}
+--- !u!114 &451280359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 451280357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!223 &451280360
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 451280357}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 6
+  m_TargetDisplay: 0
+--- !u!224 &451280361
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 451280357}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2017309768}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &470562995
 GameObject:
   m_ObjectHideFlags: 0
@@ -1969,6 +2173,7 @@ GameObject:
   - component: {fileID: 486389835}
   - component: {fileID: 486389834}
   - component: {fileID: 486389833}
+  - component: {fileID: 486389836}
   m_Layer: 5
   m_Name: StoreButton (car)
   m_TagString: Untagged
@@ -2089,6 +2294,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 486389831}
   m_CullTransparentMesh: 1
+--- !u!114 &486389836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 486389831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dc867ccfc88c7e43a8c1697d337cf8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StrangeCar
+  upsideDownOffset: {x: 0, y: -12}
+  upsideDownAngle: 174
+  nightTransition: {fileID: 2017309771}
 --- !u!1 &566134576
 GameObject:
   m_ObjectHideFlags: 0
@@ -3851,18 +4071,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UfoParty
   duration: 6
-  count: 60
-  size: {x: 0.3, y: 1.4}
-  flightTime: {x: 1, y: 2.2}
-  maxCurve: 350
-  frameTime: 0.3
-  brightness: 1.6
-  soundInterval: 0.5
   frames:
   - {fileID: 2909285623872453692, guid: 589b546dac134649bf8799b1ba0da401, type: 3}
   - {fileID: 2587285997067368565, guid: 2cad2584e65b463a8ae7e720250bf43b, type: 3}
   imageSize: {x: 300, y: 190}
   nightTransition: {fileID: 2017309771}
+  count: 60
+  size: {x: 0.3, y: 1.4}
+  flightTime: {x: 1, y: 2.2}
+  maxCurve: 350
+  frameTime: 0.3
+  colored: 1
+  brightness: 1.6
+  soundInterval: 0.5
 --- !u!114 &841491021
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5275,6 +5496,120 @@ RectTransform:
   m_AnchoredPosition: {x: -0.09, y: -0.05}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1015937166
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1015937167}
+  - component: {fileID: 1015937170}
+  - component: {fileID: 1015937169}
+  - component: {fileID: 1015937168}
+  m_Layer: 5
+  m_Name: ShopkeeperShow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1015937167
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1015937166}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2017309768}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1015937168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1015937166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f92a28ab6be552b47aa0273ab4269547, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopkeeperShow
+  duration: 7
+  frames:
+  - {fileID: 2909285623872453692, guid: 589b546dac134649bf8799b1ba0da401, type: 3}
+  - {fileID: 2587285997067368565, guid: 2cad2584e65b463a8ae7e720250bf43b, type: 3}
+  imageSize: {x: 300, y: 190}
+  nightTransition: {fileID: 2017309771}
+  count: 26
+  size: {x: 0.25, y: 0.7}
+  flightTime: {x: 1, y: 2.2}
+  maxCurve: 350
+  frameTime: 0.3
+  colored: 0
+  brightness: 1.6
+  soundInterval: 0.8
+  idleSprite: {fileID: 5640754118254106532, guid: f1377dc191efa4c4190569051fe32cf2, type: 3}
+  waveFrames:
+  - {fileID: 8937086885426369618, guid: cd2176e8949172740b2b3e5b4d31b69a, type: 3}
+  - {fileID: -6612820256206811464, guid: cd2176e8949172740b2b3e5b4d31b69a, type: 3}
+  - {fileID: 8937086885426369618, guid: cd2176e8949172740b2b3e5b4d31b69a, type: 3}
+  waveFrameTime: 0.3
+  ufoScale: 2
+  shopkeeperSize: 640
+  seatHeight: 265
+  height: 440
+--- !u!114 &1015937169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1015937166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!223 &1015937170
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1015937166}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 6
+  m_TargetDisplay: 0
 --- !u!1 &1019692039
 GameObject:
   m_ObjectHideFlags: 0
@@ -6032,6 +6367,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 486389832}
+  - {fileID: 1241464768}
   - {fileID: 1682127033}
   - {fileID: 2071180331}
   - {fileID: 1837622913}
@@ -6452,6 +6788,22 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 462cf976f0eb46c6bf4bd6f3ec92b308, type: 3}
     volume: 0.45
   rainDuringThunder: 0.67
+  mothership:
+    clips:
+    - {fileID: 8300000, guid: 58889686e35f40f78768d8a76d29ca68, type: 3}
+    volume: 1
+  mothershipAlien:
+    clips:
+    - {fileID: 8300000, guid: 64b50bd8dc2049a98ef137de61df7091, type: 3}
+    volume: 0.9
+  ufoDance:
+    clips:
+    - {fileID: 8300000, guid: cfea65fa879b450db84441eb7563225a, type: 3}
+    volume: 0.75
+  ufoBeam:
+    clips:
+    - {fileID: 8300000, guid: e3a5333f43a9464eb7b9fe579a4b21da, type: 3}
+    volume: 0.7
   owlDelay: 0.3
   weatherDelay: 1.1
   thunderDelay: 1.9
@@ -6897,6 +7249,102 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 122218302725034294, guid: 3a520520f664a2e4eae623a1b0b05ccf, type: 3}
   m_PrefabInstance: {fileID: 1195360781}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1241464767
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1241464768}
+  - component: {fileID: 1241464771}
+  - component: {fileID: 1241464770}
+  - component: {fileID: 1241464769}
+  m_Layer: 5
+  m_Name: UfoSouvenir
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1241464768
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241464767}
+  m_LocalRotation: {x: 0, y: 0, z: -0.061048545, w: 0.99813485}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1091615683}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -15, y: 638}
+  m_SizeDelta: {x: 190, y: 120}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1241464769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241464767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 986288f1f0b3c154891a52e3e70d57c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UfoSouvenir
+  image: {fileID: 1241464770}
+  frames:
+  - {fileID: 2909285623872453692, guid: 589b546dac134649bf8799b1ba0da401, type: 3}
+  - {fileID: 2587285997067368565, guid: 2cad2584e65b463a8ae7e720250bf43b, type: 3}
+  frameTime: 0.25
+  cropCircles: {fileID: 2017309772}
+  nightTransition: {fileID: 2017309771}
+  showNow: 0
+--- !u!114 &1241464770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241464767}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: -20, z: -20, w: -20}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 2909285623872453692, guid: 589b546dac134649bf8799b1ba0da401, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1241464771
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241464767}
+  m_CullTransparentMesh: 1
 --- !u!1 &1257913798
 GameObject:
   m_ObjectHideFlags: 0
@@ -8139,8 +8587,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Are you sure you want to start over? All your progress will be lost, but
-    you can try to finish the game in a lower number of days :)
+  m_text: 'Are you sure you want to start over? All your progress will be lost, but
+    you can try to finish the game in a lower number of days '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b514bb10a9973f64cafcf26baf7253eb, type: 2}
   m_sharedMaterial: {fileID: -7545720213233501712, guid: b514bb10a9973f64cafcf26baf7253eb, type: 2}
@@ -8933,6 +9381,110 @@ MonoBehaviour:
   barnCost: 300
   priceTag: {fileID: 1880909002}
   costText: {fileID: 1880909001}
+--- !u!1 &1723856767
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1723856771}
+  - component: {fileID: 1723856770}
+  - component: {fileID: 1723856769}
+  - component: {fileID: 1723856768}
+  m_Layer: 5
+  m_Name: Abduction
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1723856768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723856767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54231a2b3612c664a91cacfcad7e8aca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Abduction
+  duration: 6.5
+  frames:
+  - {fileID: 2909285623872453692, guid: 589b546dac134649bf8799b1ba0da401, type: 3}
+  - {fileID: 2587285997067368565, guid: 2cad2584e65b463a8ae7e720250bf43b, type: 3}
+  imageSize: {x: 300, y: 190}
+  nightTransition: {fileID: 2017309771}
+  introDuration: 3.4
+  ufoScale: 1.5
+  frameTime: 0.25
+  hoverHeight: 430
+  carryHeight: 270
+  carSpin: 75
+  car: {fileID: 486389834}
+  beamSprite: {fileID: 21300000, guid: f3b7f9d16231d6d478c6b5c8b9421b66, type: 3}
+--- !u!114 &1723856769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723856767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!223 &1723856770
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723856767}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 6
+  m_TargetDisplay: 0
+--- !u!224 &1723856771
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723856767}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2017309768}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1737820126
 GameObject:
   m_ObjectHideFlags: 0
@@ -11493,6 +12045,10 @@ RectTransform:
   - {fileID: 1257913799}
   - {fileID: 18690928}
   - {fileID: 841491019}
+  - {fileID: 451280361}
+  - {fileID: 148676165}
+  - {fileID: 1723856771}
+  - {fileID: 1015937167}
   m_Father: {fileID: 1091615683}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -11563,7 +12119,6 @@ MonoBehaviour:
   nightView: {fileID: 1068289565}
   ufo: {fileID: 1257913803}
   cropCircles: {fileID: 2017309772}
-  ufoParty: {fileID: 841491020}
 --- !u!114 &2017309772
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11587,6 +12142,7 @@ MonoBehaviour:
     - {fileID: 669222983}
     - {fileID: 823932251}
     - {fileID: 93875321}
+    realShow: {fileID: 451280358}
   - name: Cirkel 2 (roze)
     color: {r: 1, g: 0.2, b: 0.65, a: 1}
     middle: {fileID: 669222983}
@@ -11597,6 +12153,7 @@ MonoBehaviour:
     - {fileID: 6471938}
     - {fileID: 93875321}
     - {fileID: 1889838947}
+    realShow: {fileID: 148676162}
   - name: Cirkel 3 (oranje)
     color: {r: 1, g: 0.45, b: 0.05, a: 1}
     middle: {fileID: 93875321}
@@ -11607,6 +12164,7 @@ MonoBehaviour:
     - {fileID: 1889838947}
     - {fileID: 975243629}
     - {fileID: 1045031586}
+    realShow: {fileID: 1723856768}
   - name: Cirkel 4 (geel)
     color: {r: 1, g: 0.9669771, b: 0.05098039, a: 1}
     middle: {fileID: 1889838947}
@@ -11617,6 +12175,8 @@ MonoBehaviour:
     - {fileID: 728802016}
     - {fileID: 1045031586}
     - {fileID: 905036663}
+    realShow: {fileID: 1015937168}
+  party: {fileID: 841491020}
   hints:
   - 'The UFO seemed very
 

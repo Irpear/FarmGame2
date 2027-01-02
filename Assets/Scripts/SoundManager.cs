@@ -60,6 +60,12 @@ public class SoundManager : MonoBehaviour
     [Tooltip("Zoveel zachter is de regen als het ook onweert")]
     [Range(0f, 1f)] public float rainDuringThunder = 0.67f;
 
+    [Header("Echte graancirkels")]
+    [Tooltip("Het moederschip schuift over het scherm")] public RandomSound mothership;
+    [Tooltip("De speler tikt op het moederschip")] public RandomSound mothershipAlien;
+    [Tooltip("Muziekje bij de dansende ufo's")] public RandomSound ufoDance;
+    [Tooltip("De straal die de auto optilt")] public RandomSound ufoBeam;
+
     [Header("Nacht: wanneer (seconden na End day)")]
     public float owlDelay = 0.3f;
     public float weatherDelay = 1.1f; // krekels en regen, die komen langzaam op
@@ -118,6 +124,14 @@ public class SoundManager : MonoBehaviour
         Play(sound);
     }
 
+    // De stem van de winkelier. De dag nadat hij in een ufo gezien is (ShopkeeperShow) giechelt hij als een alien.
+    public static void PlayShopkeeper(bool happy)
+    {
+        if (StrangeDay.IsNow(StrangeDay.Shopkeeper)) Play(s => s.alien);
+        else if (happy) Play(s => s.shopkeeperHappy);
+        else Play(s => s.shopkeeperAngry);
+    }
+
     public static void PlayHarvest(string seedType)
     {
         switch (seedType)
@@ -154,6 +168,8 @@ public class SoundManager : MonoBehaviour
 
     private IEnumerator NightRoutine(NightTransition night, bool isRaining, bool isStorming)
     {
+        if (night.IntroDuration > 0f) yield return new WaitForSeconds(night.IntroDuration);
+
         StartCoroutine(Later(owlDelay, owl));
         if (isStorming) StartCoroutine(Later(thunderDelay, thunder));
 

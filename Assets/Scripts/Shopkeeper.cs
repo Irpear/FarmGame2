@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 // Speelt om de zoveel seconden (willekeurig tussen min en max) een korte animatie af, bv. zwaaien.
 // Werkt op een UI Image of op een SpriteRenderer, wat er op het object zit.
+// De dag nadat hij in een ufo gezien is, giechelt hij als een alien: bij de eerste keer zwaaien en als je op hem tikt (ShopkeeperTap).
 public class Shopkeeper : MonoBehaviour
 {
     [Header("Sprites")]
@@ -43,6 +44,7 @@ public class Shopkeeper : MonoBehaviour
         {
             // Bij waveOnAppear alleen even wachten tot hij goed in beeld is
             yield return new WaitForSeconds(first && waveOnAppear ? 0.5f : Random.Range(minInterval, maxInterval));
+            if (first) GiggleIfAlien();
             first = false;
 
             foreach (var frame in waveFrames)
@@ -53,6 +55,11 @@ public class Shopkeeper : MonoBehaviour
 
             SetSprite(idleSprite);
         }
+    }
+
+    public static void GiggleIfAlien()
+    {
+        if (StrangeDay.IsNow(StrangeDay.Shopkeeper)) SoundManager.Play(s => s.alien);
     }
 
     private void SetSprite(Sprite sprite)

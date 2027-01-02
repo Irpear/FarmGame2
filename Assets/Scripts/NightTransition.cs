@@ -24,8 +24,7 @@ public class NightTransition : MonoBehaviour
     public SpriteRenderer farmBackground;
     public RectTransform nightView; // het stuk dat je 's nachts ziet, de tekst staat hierin
     public Ufo ufo;
-    public CropCircles cropCircles; // na een graancirkel is het ufofeest
-    public UfoParty ufoParty;
+    public CropCircles cropCircles; // na een graancirkel is er een show
 
     private enum Phase { Farm, Up, Night, Down }
     private Phase phase = Phase.Farm;
@@ -39,6 +38,12 @@ public class NightTransition : MonoBehaviour
 
     // 0 = boerderij in beeld, 1 = nachtlucht in beeld
     public float Progress { get; private set; }
+
+    // Zo lang blijft de camera vannacht eerst nog op de boerderij (ontvoering), anders 0
+    public float IntroDuration => cropCircles.Tonight != null ? cropCircles.Tonight.IntroDuration : 0f;
+
+    // Trillen als het moederschip overkomt. Alleen omlaag, anders zie je de bovenrand van de nachttekening.
+    public float Shake { get; set; }
 
     private Canvas canvas;
     private Transform cam;
@@ -85,21 +90,30 @@ public class NightTransition : MonoBehaviour
         nightPosition.y = nightView.TransformPoint(nightView.rect.center).y;
         Move(0f);
 
-        CropCircles.Circle circle = cropCircles.Tonight;
-        if (circle != null) ufoParty.StartParty(circle.color, canvas.worldCamera);
+        NightShow show = cropCircles.Tonight;
+        if (show != null) show.Begin(cropCircles.TonightColor, canvas.worldCamera);
 
         yield return null; // het opslaan van de avond valt zo niet in de beweging
+
+        if (IntroDuration > 0f) yield return new WaitForSeconds(IntroDuration);
 
         yield return Pan(0f, 1f);
 
         phase = Phase.Night;
-        yield return new WaitForSeconds(circle != null ? ufoParty.duration : holdDuration);
+        yield return new WaitForSeconds(show != null ? show.duration : holdDuration);
         while (ufo != null && ufo.IsFlying) yield return null; // eerst de ufo voorbij laten gaan
 
         phase = Phase.Down;
         yield return Pan(1f, 0f);
 
+        if (show != null) show.End();
         BackToFarm();
+    }
+
+    private void Update()
+    {
+        if (phase == Phase.Night)
+            cam.position = nightPosition + Vector3.down * (Shake * canvas.transform.lossyScale.y);
     }
 
     private IEnumerator Pan(float from, float to)
@@ -155,7 +169,6 @@ public class NightTransition : MonoBehaviour
 
     private void BackToFarm()
     {
-        ufoParty.StopParty();
         cam.position = farmPosition;
         canvas.renderMode = RenderMode.ScreenSpaceCamera;
         ShowSky(false);

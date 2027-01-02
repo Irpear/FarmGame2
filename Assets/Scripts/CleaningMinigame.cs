@@ -219,7 +219,7 @@ else
 
         wrongYell.SetActive(true);
         Correct = false;
-        SoundManager.Play(s => s.shopkeeperAngry);
+        SoundManager.PlayShopkeeper(false);
 
         PlayerPrefs.SetInt("CleaningStreak", 0);
         MinigameController.Instance.GameFinished(false, "The floor is still dirty! The shopkeeper will do it himself");
@@ -240,7 +240,7 @@ else
         PlayerPrefs.SetInt("CleaningStreak", streak);
         PlayerPrefs.Save();
 
-        SoundManager.Play(s => s.shopkeeperHappy);
+        SoundManager.PlayShopkeeper(true);
         MinigameController.Instance.GameFinished(true);
         StartCoroutine(CloseMinigame());
     }

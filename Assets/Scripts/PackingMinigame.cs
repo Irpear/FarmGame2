@@ -191,7 +191,7 @@ public class PackingMinigame : MonoBehaviour
         Debug.Log("Correct!");
 
         correctYell.SetActive(true);
-        SoundManager.Play(s => s.shopkeeperHappy);
+        SoundManager.PlayShopkeeper(true);
         Correct = true;
 
         int streak = PlayerPrefs.GetInt("PackingStreak", 0);
@@ -207,7 +207,7 @@ public class PackingMinigame : MonoBehaviour
         Debug.Log("Wrong!");
 
         wrongYell.SetActive(true);
-        SoundManager.Play(s => s.shopkeeperAngry);
+        SoundManager.PlayShopkeeper(false);
         Correct = false;
 
         PlayerPrefs.SetInt("PackingStreak", 0);

@@ -218,12 +218,12 @@ public class AccountingMinigame : MonoBehaviour
         if (Correct)
         {
             correctStamp.SetActive(true);
-            SoundManager.Play(s => s.shopkeeperHappy);
+            SoundManager.PlayShopkeeper(true);
         }
         else
         {
             wrongStamp.SetActive(true);
-            SoundManager.Play(s => s.shopkeeperAngry);
+            SoundManager.PlayShopkeeper(false);
         }
 
         yield return CloseMinigame();
@@ -237,7 +237,7 @@ public class AccountingMinigame : MonoBehaviour
 
         MusicPlayer.StopMinigame();
         wrongStamp.SetActive(true);
-        SoundManager.Play(s => s.shopkeeperAngry);
+        SoundManager.PlayShopkeeper(false);
         Correct = false;
 
         PlayerPrefs.SetInt("AccountingStreak", 0);
